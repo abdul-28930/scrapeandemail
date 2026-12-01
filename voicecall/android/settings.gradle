@@ -13,4 +13,5 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "ZetaCall"
+include ':core'
 include ':app'
