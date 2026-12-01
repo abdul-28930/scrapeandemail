@@ -24,7 +24,7 @@ public final class VoiceTester {
     private VoiceTester() { }
 
     /** Runs on its own thread; callbacks arrive on that thread. */
-    public static void run(final float semitones, final float formant, final Callback cb) {
+    public static void run(final float targetHz, final float formant, final Callback cb) {
         new Thread(() -> {
             try {
                 cb.onStatus("Speak now for " + SECONDS + " seconds...");
@@ -32,7 +32,7 @@ public final class VoiceTester {
 
                 short[] changed = original.clone();
                 VoiceMorph shifter = new VoiceMorph();
-                shifter.setParams(semitones, formant);
+                shifter.setTarget(targetHz, formant);
                 short[] frame = new short[FRAME];
                 for (int i = 0; i + FRAME <= changed.length; i += FRAME) {
                     System.arraycopy(changed, i, frame, 0, FRAME);

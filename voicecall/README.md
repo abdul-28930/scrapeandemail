@@ -42,24 +42,29 @@ Install on each phone (allow "install unknown apps"), open it, enter the server 
 that employee's access key once, allow the microphone, and call.
 
 ## Voice settings
-The voice changer (`VoiceMorph`) changes **pitch** and **formants** (the "body" of the voice)
-independently, using pitch-synchronous overlap-add. Pick a preset or fine-tune with the two sliders;
-changes apply immediately, even mid-call, and are remembered.
+The voice changer (`VoiceMorph`) works like Praat's "Change gender": it learns the speaker's own
+median pitch while they talk and maps it onto a **target pitch**, and it moves the **formants**
+(the "body" of the voice) separately. So a deep-voiced and a high-voiced woman both end up at the
+same male pitch. Changes apply immediately, even mid-call, and are remembered.
 
-| Goal | Pitch | Voice body (formants) |
+| Goal | Target pitch | Voice body (formants) |
 |---|---|---|
-| Female -> Male (natural) | -7 st | x0.86 |
-| Female -> Male (deeper) | -9 st | x0.80 |
-| Male -> Female (natural) | +6 st | x1.16 |
-| Male -> Female (higher) | +8 st | x1.22 |
+| Female -> Male (natural) | 125 Hz | x0.85 |
+| Female -> Male (deeper) | 110 Hz | x0.80 |
+| Male -> Female (natural) | 210 Hz | x1.18 |
+| Male -> Female (higher) | 230 Hz | x1.22 |
+
+These values come from voice-gender-conversion research (Praat's Change gender and Childers' scaling
+factors: formants about x1.1-1.2 for male->female and x0.83-0.9 for female->male). The pitch change
+is limited to a factor of two, where PSOLA stays clean.
 
 Use **Test my voice** to record 5 seconds and hear the original and the changed voice before calling.
-If it sounds like a "cartoon", lower the pitch change and keep the formant change; if it sounds
-muffled, bring the formant slider back toward x1.00.
+If it sounds like a "cartoon", move the target pitch closer to your own voice and keep the formant
+change; if it sounds muffled, bring the formant slider back toward x1.00.
 
 ## Known limits
 - Customers' own calls to the rep are not handled (outbound only).
 - This is a signal-processing voice changer, not AI voice conversion: it sounds natural at moderate
-  settings (up to about 7-8 semitones) but is recognisably processed at large ones. Latency is about 55 ms.
+  settings (up to about 7-8 semitones) but is recognisably processed at large ones. Latency is about 64 ms.
 - Indian numbers via Twilio use an international caller ID that Indian carriers may flag; see the
   pricing/compliance discussion. To move to an Indian provider, implement `CallProvider`.

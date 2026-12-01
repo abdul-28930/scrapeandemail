@@ -26,9 +26,11 @@ public class MainActivity extends Activity {
     private static final String[] PRESET_NAMES = {
             "Female \u2192 Male (natural)", "Female \u2192 Male (deeper)",
             "Male \u2192 Female (natural)", "Male \u2192 Female (higher)", "Custom"};
-    // pitch in semitones, formant ratio (<1 = bigger body / deeper, >1 = smaller / brighter)
-    private static final float[] PRESET_PITCH = {-7f, -9f, 6f, 8f, 0f};
-    private static final float[] PRESET_FORMANT = {0.86f, 0.80f, 1.16f, 1.22f, 1.0f};
+    // Target pitch in Hz (the app learns the speaker's own pitch and maps it onto this),
+    // and formant ratio (<1 = bigger body / deeper, >1 = smaller / brighter).
+    // Values follow voice-gender-conversion literature: male ~125 Hz / x0.85, female ~210 Hz / x1.18.
+    private static final float[] PRESET_PITCH = {125f, 110f, 210f, 230f, 150f};
+    private static final float[] PRESET_FORMANT = {0.85f, 0.80f, 1.18f, 1.22f, 1.0f};
     private static final int CUSTOM = 4;
 
     private final VoiceChangerAudioDevice audio = new VoiceChangerAudioDevice();
@@ -75,7 +77,7 @@ public class MainActivity extends Activity {
         int savedPreset = prefs.getInt("preset", 0);
         preset.setSelection(savedPreset);
         // restore the exact slider positions the user last used
-        setSliders(prefs.getFloat("pitch", PRESET_PITCH[savedPreset]),
+        setSliders(prefs.getFloat("targetHz", PRESET_PITCH[savedPreset]),
                 prefs.getFloat("formant", PRESET_FORMANT[savedPreset]));
         preset.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
@@ -122,7 +124,7 @@ public class MainActivity extends Activity {
             }
             testButton.setEnabled(false);
             callButton.setEnabled(false);
-            VoiceTester.run(pitchSemitones(), formantRatio(),
+            VoiceTester.run(targetHz(), formantRatio(),
                     new VoiceTester.Callback() {
                         @Override public void onStatus(String s) {
                             runOnUiThread(() -> status.setText(s));
@@ -138,23 +140,23 @@ public class MainActivity extends Activity {
         });
     }
 
-    private float pitchSemitones() { return (pitchBar.getProgress() - 120) / 10f; }
+    private float targetHz() { return 80f + pitchBar.getProgress(); }
 
     private float formantRatio() { return 0.75f + formantBar.getProgress() / 100f; }
 
-    private void setSliders(float semitones, float formant) {
-        pitchBar.setProgress(Math.round(semitones * 10f) + 120);
+    private void setSliders(float targetHz, float formant) {
+        pitchBar.setProgress(Math.round(targetHz - 80f));
         formantBar.setProgress(Math.round((formant - 0.75f) * 100f));
     }
 
     /** Pushes the slider values into the live audio engine (works mid-call) and saves them. */
     private void applyVoice() {
-        float st = pitchSemitones();
+        float hz = targetHz();
         float fm = formantRatio();
-        audio.setVoice(st, fm);
-        pitchLabel.setText(String.format(java.util.Locale.US, "Pitch: %+.1f semitones", st));
+        audio.setVoice(hz, fm);
+        pitchLabel.setText(String.format(java.util.Locale.US, "Target pitch: %.0f Hz", hz));
         formantLabel.setText(String.format(java.util.Locale.US, "Voice body (formants): x%.2f", fm));
-        prefs.edit().putFloat("pitch", st).putFloat("formant", fm).apply();
+        prefs.edit().putFloat("targetHz", hz).putFloat("formant", fm).apply();
     }
 
     private void startCall() {

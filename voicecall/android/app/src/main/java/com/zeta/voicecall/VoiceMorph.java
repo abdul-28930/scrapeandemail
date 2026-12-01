@@ -2,18 +2,24 @@ package com.zeta.voicecall;
 
 /**
  * Real-time voice morpher: changes pitch and formants (vocal-tract resonances)
- * independently, which is what makes a voice sound like a different speaker rather
- * than just "sped up" or "slowed down".
+ * independently, so a voice sounds like a different speaker rather than just
+ * "sped up" or "slowed down".
  *
- * Technique: pitch-synchronous overlap-add (PSOLA).
- *  - A YIN-style tracker finds the pitch period T of the input.
- *  - Short grains (2 periods, Hann-windowed) are cut out around pitch peaks.
- *  - Each grain is resampled by the formant ratio (this moves the spectral envelope
- *    without touching the excitation) and re-placed on a new grid of spacing T/pitchRatio
- *    (this sets the output pitch).
- *  - Unvoiced sounds (s, f, breath) and silence are passed through unchanged.
+ * Technique: pitch-synchronous overlap-add (PSOLA), with improvements taken from the
+ * voice-gender-conversion literature (Praat "Change gender", Childers' scaling factors,
+ * TD-PSOLA pitch-mark studies):
  *
- * 16 kHz mono. Latency is about 55 ms. Pure Java, no Android dependencies.
+ *  - Target-pitch mapping: the speaker's running median pitch is tracked and every pitch
+ *    value is multiplied by targetMedian / speakerMedian, like Praat's "new pitch median".
+ *    Different speakers therefore land on the same target pitch.
+ *  - Pitch marks are placed on a low-passed copy of the signal (formant ringing removed)
+ *    with a fixed polarity, and are phase-locked from cycle to cycle. Voiced sections
+ *    stay voiced across short tracker dips (hysteresis), because dropped or misplaced marks
+ *    are the main cause of rough/buzzy PSOLA output.
+ *  - Grains are resampled by the formant ratio (moves the spectral envelope independently).
+ *  - Unvoiced sounds and silence are passed through unchanged.
+ *
+ * 16 kHz mono. Latency is about 64 ms. Pure Java, no Android dependencies.
  */
 public final class VoiceMorph {
     public static final int SAMPLE_RATE = 16000;
@@ -25,51 +31,92 @@ public final class VoiceMorph {
     private static final int YIN_WIN = 240;
     private static final int UNVOICED_T = 96;
     private static final int NEED = 280;        // lookahead (samples) before a grain can be built
-    private static final int LATENCY = 960;     // samples held back so output is always final
-    private static final float VOICED_THRESHOLD = 0.30f;
+    private static final int LATENCY = 1024;    // samples held back so output is always final
+    private static final float VOICED_START = 0.30f;
+    private static final float VOICED_KEEP = 0.45f;   // hysteresis: easier to stay voiced
     private static final float SILENCE_RMS = 40f;
+    private static final float LP_COEF = 0.24f;       // one-pole low-pass, about 700 Hz at 16 kHz
+
+    // pitch statistics (running median of voiced pitch, in Hz)
+    private static final int HIST_MIN_HZ = 50;
+    private static final int HIST_BINS = 450;
+    private static final int WARMUP_GRAINS = 60;
 
     private final float[] in = new float[RING];
+    private final float[] lp = new float[RING];
     private final float[] out = new float[RING];
     private final float[] wgt = new float[RING];
     private final float[] diff = new float[MAX_LAG + 1];
     private final float[] cmnd = new float[MAX_LAG + 1];
+    private final float[] hist = new float[HIST_BINS];
 
     private long inPos = 0;
     private long outPos = -LATENCY;
     private long nextTs = 0;
+    private float lp1 = 0f;
+
     private float lastT = 100f;
     private boolean lastVoiced = false;
     private boolean hadEpoch = false;
     private long lastEpoch = 0;
+    private float polarity = 1f;
 
-    private volatile float pitchRatio = 1f;
+    private float histTotal = 0f;
+    private int voicedGrains = 0;
+    private float pSmooth = -1f;
+
+    private volatile float fixedPitchRatio = 1f;
     private volatile float formantRatio = 1f;
+    private volatile float targetHz = 0f;
 
     /** Counts samples that had to be emitted before they were final (should stay 0). */
     public int underruns = 0;
 
-    /** semitones: +12 = one octave up. formantRatio: &gt;1 = smaller vocal tract (brighter), &lt;1 = bigger (deeper). */
+    /**
+     * Fixed-shift mode. semitones: +12 = one octave up. formantRatio: &gt;1 = smaller vocal tract
+     * (brighter, more female), &lt;1 = bigger (deeper, more male).
+     */
     public void setParams(float semitones, float formantRatio) {
-        float p = (float) Math.pow(2.0, semitones / 12.0);
-        this.pitchRatio = Math.max(0.6f, Math.min(1.8f, p));
-        this.formantRatio = Math.max(0.75f, Math.min(1.35f, formantRatio));
+        this.targetHz = 0f;
+        this.fixedPitchRatio = clampPitch((float) Math.pow(2.0, semitones / 12.0));
+        this.formantRatio = clampFormant(formantRatio);
     }
+
+    /**
+     * Target-pitch mode (recommended): the speaker's median pitch is learned while they talk and
+     * mapped onto {@code targetHz}. Typical targets: male ~120-135 Hz, female ~200-220 Hz.
+     */
+    public void setTarget(float targetHz, float formantRatio) {
+        this.targetHz = Math.max(70f, Math.min(320f, targetHz));
+        this.formantRatio = clampFormant(formantRatio);
+        this.pSmooth = -1f; // re-seed from the new target
+    }
+
+    /** Pitch the tracker currently believes the speaker has (Hz), or 0 while still learning. */
+    public float speakerMedianHz() {
+        return voicedGrains >= WARMUP_GRAINS ? medianHz() : 0f;
+    }
+
+    private static float clampPitch(float p) { return Math.max(0.5f, Math.min(2.0f, p)); }
+
+    private static float clampFormant(float f) { return Math.max(0.75f, Math.min(1.35f, f)); }
 
     /** Processes {@code n} 16-bit samples in place. */
     public void process(short[] pcm, int n) {
         for (int i = 0; i < n; i++) {
-            in[(int) ((inPos + i) & MASK)] = pcm[i];
+            float x = pcm[i];
+            in[(int) ((inPos + i) & MASK)] = x;
+            lp1 += LP_COEF * (x - lp1);
+            lp[(int) ((inPos + i) & MASK)] = lp1;
         }
         inPos += n;
 
-        final float p = pitchRatio;
         final float f = formantRatio;
         while (nextTs + NEED <= inPos) {
-            nextTs += placeGrain(nextTs, p, f);
+            nextTs += placeGrain(nextTs, f);
         }
 
-        final long finalBefore = nextTs - 280; // nothing placed later can touch earlier samples
+        final long finalBefore = nextTs - 300; // nothing placed later can touch earlier samples
         for (int i = 0; i < n; i++) {
             long idx = outPos + i;
             if (idx < 0) {
@@ -91,12 +138,12 @@ public final class VoiceMorph {
 
     // ---- internals ---------------------------------------------------------------------
 
-    private int placeGrain(long ts, float p, float f) {
+    private int placeGrain(long ts, float f) {
         float rms = rms(ts - 128, 256);
         float t = 0f;
         boolean voiced = false;
         if (rms > SILENCE_RMS) {
-            t = estimatePeriod(ts);
+            t = estimatePeriod(ts, lastVoiced ? VOICED_KEEP : VOICED_START);
             voiced = t > 0f;
         }
 
@@ -116,12 +163,14 @@ public final class VoiceMorph {
         lastVoiced = true;
         int period = Math.round(lastT);
 
-        // Keep grains phase-locked: after the first peak, predict the next epoch one or more
-        // periods later and only refine it a little, so every grain is cut at the same point
-        // of the voice cycle (otherwise output pulses alternate and sound rough).
+        float inputHz = SAMPLE_RATE / lastT;
+        recordPitch(inputHz);
+        float p = pitchRatio(inputHz);
+
+        // Phase-locked pitch marks on the low-passed signal, fixed polarity.
         long centre;
         if (!hadEpoch) {
-            centre = peakNear(ts, period / 2);
+            centre = initialEpoch(ts, period / 2);
         } else {
             long steps = Math.max(0, Math.round((double) (ts - lastEpoch) / lastT));
             long predicted = lastEpoch + Math.round(steps * lastT);
@@ -129,8 +178,60 @@ public final class VoiceMorph {
         }
         lastEpoch = centre;
         hadEpoch = true;
+
         addGrain(ts, centre, period, f, true);
         return Math.max(1, Math.round(period / p));
+    }
+
+    /** Output/input pitch ratio for the current grain. */
+    private float pitchRatio(float inputHz) {
+        if (targetHz <= 0f) {
+            return fixedPitchRatio;
+        }
+        float assumedMedian = targetHz >= 165f ? 120f : 210f; // used until the real median is known
+        float desired;
+        if (voicedGrains >= WARMUP_GRAINS) {
+            desired = targetHz / medianHz();
+        } else {
+            desired = targetHz / assumedMedian;
+        }
+        desired = clampPitch(desired);
+        if (pSmooth < 0f) pSmooth = desired;
+        pSmooth += 0.02f * (desired - pSmooth); // glide, so there are no audible jumps
+        return pSmooth;
+    }
+
+    private void recordPitch(float hz) {
+        int bin = Math.round(hz) - HIST_MIN_HZ;
+        if (bin < 0 || bin >= HIST_BINS) return;
+        for (int i = 0; i < HIST_BINS; i++) hist[i] *= 0.999f; // roughly the last few seconds
+        histTotal = histTotal * 0.999f + 1f;
+        hist[bin] += 1f;
+        // tolerate off-by-one in the tracker
+        if (bin > 0) hist[bin - 1] += 0.25f;
+        if (bin < HIST_BINS - 1) hist[bin + 1] += 0.25f;
+        histTotal += 0.5f;
+        voicedGrains++;
+    }
+
+    private float medianHz() {
+        float half = histTotal * 0.5f, acc = 0f;
+        for (int i = 0; i < HIST_BINS; i++) {
+            acc += hist[i];
+            if (acc >= half) return i + HIST_MIN_HZ;
+        }
+        return 150f;
+    }
+
+    private long initialEpoch(long around, int half) {
+        float max = -Float.MAX_VALUE, min = Float.MAX_VALUE;
+        for (int d = -half; d <= half; d++) {
+            float v = lp[(int) ((around + d) & MASK)];
+            if (v > max) max = v;
+            if (v < min) min = v;
+        }
+        polarity = Math.abs(min) > Math.abs(max) ? -1f : 1f;
+        return peakNear(around, half);
     }
 
     /** Overlap-adds one grain of 2*period input samples, resampled by f, centred at output time ts. */
@@ -158,7 +259,7 @@ public final class VoiceMorph {
         long best = around;
         float bv = -Float.MAX_VALUE;
         for (int d = -half; d <= half; d++) {
-            float v = in[(int) ((around + d) & MASK)];
+            float v = polarity * lp[(int) ((around + d) & MASK)];
             if (v > bv) {
                 bv = v;
                 best = around + d;
@@ -177,7 +278,7 @@ public final class VoiceMorph {
     }
 
     /** YIN pitch period around time {@code c}; returns 0 when the frame is not voiced. */
-    private float estimatePeriod(long c) {
+    private float estimatePeriod(long c, float threshold) {
         long s = c - 200;
         for (int tau = 1; tau <= MAX_LAG; tau++) {
             double d = 0;
@@ -209,7 +310,7 @@ public final class VoiceMorph {
                 bestTau = tau;
             }
         }
-        if (bestTau < 0 || bestVal > VOICED_THRESHOLD) return 0f;
+        if (bestTau < 0 || bestVal > threshold) return 0f;
         // parabolic refinement
         if (bestTau > MIN_LAG && bestTau < MAX_LAG) {
             float a = cmnd[bestTau - 1], b = cmnd[bestTau], cc = cmnd[bestTau + 1];

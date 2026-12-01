@@ -39,8 +39,8 @@ public class VoiceChangerAudioDevice implements AudioDevice {
     private Thread renderThread;
 
     /** Takes effect immediately, even mid-call. */
-    public void setVoice(float semitones, float formantRatio) {
-        morph.setParams(semitones, formantRatio);
+    public void setVoice(float targetHz, float formantRatio) {
+        morph.setTarget(targetHz, formantRatio);
     }
 
     // ---- capture (microphone -> shifter -> Twilio) -------------------------------------
