@@ -12,6 +12,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -22,23 +23,34 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 public class MainActivity extends Activity {
-    /** Voice is ALWAYS shifted; there is deliberately no "off" choice. */
+    /** Voice is ALWAYS changed; there is deliberately no "off" choice. */
     private static final String[] PRESET_NAMES = {
             "Female \u2192 Male (natural)", "Female \u2192 Male (deeper)",
             "Male \u2192 Female (natural)", "Male \u2192 Female (higher)", "Custom"};
-    // Target pitch in Hz (the app learns the speaker's own pitch and maps it onto this),
-    // and formant ratio (<1 = bigger body / deeper, >1 = smaller / brighter).
-    // Values follow voice-gender-conversion literature: male ~125 Hz / x0.85, female ~210 Hz / x1.18.
-    private static final float[] PRESET_PITCH = {125f, 110f, 210f, 230f, 150f};
-    private static final float[] PRESET_FORMANT = {0.85f, 0.80f, 1.18f, 1.22f, 1.0f};
+    // Per preset: target pitch Hz (the app learns the speaker's own pitch and maps it onto this),
+    // formant ratio (<1 deeper/bigger body, >1 brighter/smaller), pitch variation (1 = as spoken,
+    // >1 more expressive), breathiness 0..1, brightness -0.5..+1.5.
+    // Values follow the voice-gender-conversion literature; fine-tune with the sliders.
+    private static final float[][] PRESETS = {
+            {125f, 0.85f, 1.00f, 0.00f, -0.20f},
+            {110f, 0.80f, 0.90f, 0.00f, -0.30f},
+            {200f, 1.20f, 1.25f, 0.25f, 0.40f},
+            {225f, 1.28f, 1.35f, 0.30f, 0.50f},
+            {150f, 1.00f, 1.00f, 0.00f, 0.00f}};
     private static final int CUSTOM = 4;
+
+    private static final String[] SLIDER_NAMES = {
+            "Target pitch", "Voice body (formants)", "Pitch variation", "Breathiness", "Brightness"};
+    private static final float[] SLIDER_MIN = {80f, 0.75f, 0.5f, 0f, -0.5f};
+    private static final float[] SLIDER_STEP = {1f, 0.01f, 0.05f, 0.01f, 0.05f};
+    private static final int[] SLIDER_MAX = {200, 75, 30, 100, 40};
 
     private final VoiceChangerAudioDevice audio = new VoiceChangerAudioDevice();
     private final CallProvider provider = createProvider();
 
     private EditText serverUrl, apiKey, number;
-    private SeekBar pitchBar, formantBar;
-    private TextView pitchLabel, formantLabel;
+    private final SeekBar[] bars = new SeekBar[SLIDER_NAMES.length];
+    private final TextView[] labels = new TextView[SLIDER_NAMES.length];
     private boolean updatingFromPreset;
     private Button callButton;
     private TextView status;
@@ -68,29 +80,7 @@ public class MainActivity extends Activity {
         serverUrl.setText(prefs.getString("server", ""));
         apiKey.setText(prefs.getString("key", ""));
 
-        pitchBar = findViewById(R.id.pitch_bar);
-        formantBar = findViewById(R.id.formant_bar);
-        pitchLabel = findViewById(R.id.pitch_label);
-        formantLabel = findViewById(R.id.formant_label);
-
-        preset.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, PRESET_NAMES));
-        int savedPreset = prefs.getInt("preset", 0);
-        preset.setSelection(savedPreset);
-        // restore the exact slider positions the user last used
-        setSliders(prefs.getFloat("targetHz", PRESET_PITCH[savedPreset]),
-                prefs.getFloat("formant", PRESET_FORMANT[savedPreset]));
-        preset.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
-                prefs.edit().putInt("preset", pos).apply();
-                if (pos != CUSTOM) {
-                    updatingFromPreset = true;
-                    setSliders(PRESET_PITCH[pos], PRESET_FORMANT[pos]);
-                    updatingFromPreset = false;
-                }
-            }
-            @Override public void onNothingSelected(AdapterView<?> p) { }
-        });
-
+        LinearLayout slidersBox = findViewById(R.id.sliders);
         SeekBar.OnSeekBarChangeListener sliderListener = new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 applyVoice();
@@ -101,8 +91,40 @@ public class MainActivity extends Activity {
             @Override public void onStartTrackingTouch(SeekBar bar) { }
             @Override public void onStopTrackingTouch(SeekBar bar) { }
         };
-        pitchBar.setOnSeekBarChangeListener(sliderListener);
-        formantBar.setOnSeekBarChangeListener(sliderListener);
+        for (int i = 0; i < SLIDER_NAMES.length; i++) {
+            TextView label = new TextView(this);
+            label.setPadding(0, i == 0 ? 8 : 20, 0, 0);
+            SeekBar bar = new SeekBar(this);
+            bar.setMax(SLIDER_MAX[i]);
+            slidersBox.addView(label);
+            slidersBox.addView(bar);
+            labels[i] = label;
+            bars[i] = bar;
+        }
+
+        preset.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, PRESET_NAMES));
+        int savedPreset = prefs.getInt("preset", 0);
+        preset.setSelection(savedPreset);
+        // restore the exact slider positions the user last used
+        float[] saved = new float[SLIDER_NAMES.length];
+        for (int i = 0; i < saved.length; i++) {
+            saved[i] = prefs.getFloat("s" + i, PRESETS[savedPreset][i]);
+        }
+        updatingFromPreset = true;
+        setSliders(saved);
+        updatingFromPreset = false;
+        preset.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
+                prefs.edit().putInt("preset", pos).apply();
+                if (pos != CUSTOM) {
+                    updatingFromPreset = true;
+                    setSliders(PRESETS[pos]);
+                    updatingFromPreset = false;
+                }
+            }
+            @Override public void onNothingSelected(AdapterView<?> p) { }
+        });
+        for (SeekBar bar : bars) bar.setOnSeekBarChangeListener(sliderListener);
         applyVoice();
 
         callButton.setOnClickListener(v -> {
@@ -124,7 +146,7 @@ public class MainActivity extends Activity {
             }
             testButton.setEnabled(false);
             callButton.setEnabled(false);
-            VoiceTester.run(targetHz(), formantRatio(),
+            VoiceTester.run(voiceValues(),
                     new VoiceTester.Callback() {
                         @Override public void onStatus(String s) {
                             runOnUiThread(() -> status.setText(s));
@@ -140,23 +162,34 @@ public class MainActivity extends Activity {
         });
     }
 
-    private float targetHz() { return 80f + pitchBar.getProgress(); }
+    private float value(int i) { return SLIDER_MIN[i] + bars[i].getProgress() * SLIDER_STEP[i]; }
 
-    private float formantRatio() { return 0.75f + formantBar.getProgress() / 100f; }
+    private float[] voiceValues() {
+        float[] v = new float[SLIDER_NAMES.length];
+        for (int i = 0; i < v.length; i++) v[i] = value(i);
+        return v;
+    }
 
-    private void setSliders(float targetHz, float formant) {
-        pitchBar.setProgress(Math.round(targetHz - 80f));
-        formantBar.setProgress(Math.round((formant - 0.75f) * 100f));
+    private void setSliders(float[] v) {
+        for (int i = 0; i < bars.length; i++) {
+            bars[i].setProgress(Math.round((v[i] - SLIDER_MIN[i]) / SLIDER_STEP[i]));
+        }
     }
 
     /** Pushes the slider values into the live audio engine (works mid-call) and saves them. */
     private void applyVoice() {
-        float hz = targetHz();
-        float fm = formantRatio();
-        audio.setVoice(hz, fm);
-        pitchLabel.setText(String.format(java.util.Locale.US, "Target pitch: %.0f Hz", hz));
-        formantLabel.setText(String.format(java.util.Locale.US, "Voice body (formants): x%.2f", fm));
-        prefs.edit().putFloat("targetHz", hz).putFloat("formant", fm).apply();
+        float[] v = voiceValues();
+        audio.setVoice(v[0], v[1]);
+        audio.setStyle(v[2], v[3], v[4]);
+        java.util.Locale us = java.util.Locale.US;
+        labels[0].setText(String.format(us, "Target pitch: %.0f Hz", v[0]));
+        labels[1].setText(String.format(us, "Voice body (formants): x%.2f", v[1]));
+        labels[2].setText(String.format(us, "Pitch variation: x%.2f", v[2]));
+        labels[3].setText(String.format(us, "Breathiness: %.0f%%", v[3] * 100f));
+        labels[4].setText(String.format(us, "Brightness: %+.2f", v[4]));
+        SharedPreferences.Editor e = prefs.edit();
+        for (int i = 0; i < v.length; i++) e.putFloat("s" + i, v[i]);
+        e.apply();
     }
 
     private void startCall() {

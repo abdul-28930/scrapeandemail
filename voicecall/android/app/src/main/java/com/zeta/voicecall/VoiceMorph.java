@@ -69,6 +69,18 @@ public final class VoiceMorph {
     private volatile float formantRatio = 1f;
     private volatile float targetHz = 0f;
 
+    // style (all applied to the output)
+    private volatile float pitchRange = 1f;   // 1 = natural intonation, >1 = more expressive
+    private volatile float breathiness = 0f;  // 0..1 aspiration noise
+    private volatile float brightness = 0f;   // -0.5..+1 high-frequency tilt
+
+    // post-processing state
+    private float hpPrevIn = 0f, hpPrevOut = 0f;
+    private float envFollow = 0f;
+    private float noiseLp = 0f;
+    private float shelfLp = 0f;
+    private int rng = 12345;
+
     /** Counts samples that had to be emitted before they were final (should stay 0). */
     public int underruns = 0;
 
@@ -92,6 +104,18 @@ public final class VoiceMorph {
         this.pSmooth = -1f; // re-seed from the new target
     }
 
+    /**
+     * Style controls that make the result sound more natural/feminine or masculine.
+     * @param range   pitch variation: 1 = as the speaker, 1.3 = more expressive (typical female), 0.8 = flatter
+     * @param breath  0..1 airy aspiration noise (female voices are usually breathier)
+     * @param bright  -0.5..+1 high-frequency tilt (positive = brighter, thinner; negative = warmer, darker)
+     */
+    public void setStyle(float range, float breath, float bright) {
+        this.pitchRange = Math.max(0.4f, Math.min(2.0f, range));
+        this.breathiness = Math.max(0f, Math.min(1f, breath));
+        this.brightness = Math.max(-0.5f, Math.min(1.5f, bright));
+    }
+
     /** Pitch the tracker currently believes the speaker has (Hz), or 0 while still learning. */
     public float speakerMedianHz() {
         return voicedGrains >= WARMUP_GRAINS ? medianHz() : 0f;
@@ -99,7 +123,7 @@ public final class VoiceMorph {
 
     private static float clampPitch(float p) { return Math.max(0.5f, Math.min(2.0f, p)); }
 
-    private static float clampFormant(float f) { return Math.max(0.75f, Math.min(1.35f, f)); }
+    private static float clampFormant(float f) { return Math.max(0.75f, Math.min(1.5f, f)); }
 
     /** Processes {@code n} 16-bit samples in place. */
     public void process(short[] pcm, int n) {
@@ -129,6 +153,7 @@ public final class VoiceMorph {
             float y = w > 1e-3f ? out[k] / w : 0f;
             out[k] = 0f;
             wgt[k] = 0f;
+            y = postProcess(y);
             if (y > 32767f) y = 32767f;
             else if (y < -32768f) y = -32768f;
             pcm[i] = (short) y;
@@ -137,6 +162,32 @@ public final class VoiceMorph {
     }
 
     // ---- internals ---------------------------------------------------------------------
+
+    /** Low-cut (rumble), breathiness (noise that follows the voice level) and brightness tilt. */
+    private float postProcess(float x) {
+        // gentle 90 Hz high-pass removes chest rumble / DC
+        float hp = 0.965f * (hpPrevOut + x - hpPrevIn);
+        hpPrevIn = x;
+        hpPrevOut = hp;
+        float y = hp;
+
+        float breath = breathiness;
+        if (breath > 0f) {
+            envFollow += 0.003f * (Math.abs(y) - envFollow);   // ~20 ms voice-level follower
+            rng = rng * 1664525 + 1013904223;
+            float white = (rng >> 8) * (1f / 8388608f);          // roughly -1..1
+            noiseLp += 0.45f * (white - noiseLp);
+            float airy = white - noiseLp;                        // high-passed noise, above ~1.2 kHz
+            y += breath * 1.4f * envFollow * airy;
+        }
+
+        float bright = brightness;
+        shelfLp += 0.6f * (y - shelfLp);                          // low band below ~2.4 kHz
+        if (bright != 0f) {
+            y += bright * (y - shelfLp);                          // boost/cut what is above it
+        }
+        return y;
+    }
 
     private int placeGrain(long ts, float f) {
         float rms = rms(ts - 128, 256);
@@ -189,16 +240,20 @@ public final class VoiceMorph {
             return fixedPitchRatio;
         }
         float assumedMedian = targetHz >= 165f ? 120f : 210f; // used until the real median is known
-        float desired;
-        if (voicedGrains >= WARMUP_GRAINS) {
-            desired = targetHz / medianHz();
-        } else {
-            desired = targetHz / assumedMedian;
-        }
-        desired = clampPitch(desired);
+        boolean known = voicedGrains >= WARMUP_GRAINS;
+        float median = known ? medianHz() : assumedMedian;
+        float desired = clampPitch(targetHz / median);
         if (pSmooth < 0f) pSmooth = desired;
         pSmooth += 0.02f * (desired - pSmooth); // glide, so there are no audible jumps
-        return pSmooth;
+
+        // Praat-style pitch range: newPitch = target * (pitch / median)^range
+        float p = pSmooth;
+        float range = pitchRange;
+        if (range != 1f) {
+            float rel = Math.max(0.5f, Math.min(2.0f, inputHz / median));
+            p *= (float) Math.pow(rel, range - 1f);
+        }
+        return clampPitch(p);
     }
 
     private void recordPitch(float hz) {

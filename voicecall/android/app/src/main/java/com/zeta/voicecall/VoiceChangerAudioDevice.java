@@ -43,6 +43,10 @@ public class VoiceChangerAudioDevice implements AudioDevice {
         morph.setTarget(targetHz, formantRatio);
     }
 
+    public void setStyle(float pitchVariation, float breathiness, float brightness) {
+        morph.setStyle(pitchVariation, breathiness, brightness);
+    }
+
     // ---- capture (microphone -> shifter -> Twilio) -------------------------------------
 
     @Override
