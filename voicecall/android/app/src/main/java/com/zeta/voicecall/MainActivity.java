@@ -74,6 +74,35 @@ public class MainActivity extends Activity {
             if (provider.isActive()) provider.hangUp();
             else startCall();
         });
+
+        final Button testButton = findViewById(R.id.test_button);
+        testButton.setOnClickListener(v -> {
+            if (provider.isActive()) {
+                status.setText("Hang up the call before testing");
+                return;
+            }
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO,
+                        Manifest.permission.POST_NOTIFICATIONS}, 1);
+                status.setText("Allow microphone access, then tap Test again");
+                return;
+            }
+            testButton.setEnabled(false);
+            callButton.setEnabled(false);
+            VoiceTester.run(PRESET_SEMITONES[((Spinner) findViewById(R.id.preset)).getSelectedItemPosition()],
+                    new VoiceTester.Callback() {
+                        @Override public void onStatus(String s) {
+                            runOnUiThread(() -> status.setText(s));
+                        }
+                        @Override public void onDone(String error) {
+                            runOnUiThread(() -> {
+                                status.setText(error == null ? "Test finished. Try another voice setting." : error);
+                                testButton.setEnabled(true);
+                                callButton.setEnabled(true);
+                            });
+                        }
+                    });
+        });
     }
 
     private void applyPreset(int pos) {
