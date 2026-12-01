@@ -42,12 +42,24 @@ Install on each phone (allow "install unknown apps"), open it, enter the server 
 that employee's access key once, allow the microphone, and call.
 
 ## Voice settings
-Presets are in `MainActivity` (`PRESET_SEMITONES`). -4 makes a female voice sound clearly male;
-+4 does the reverse. Stay within about +/-6; beyond that artifacts become obvious.
+The voice changer (`VoiceMorph`) changes **pitch** and **formants** (the "body" of the voice)
+independently, using pitch-synchronous overlap-add. Pick a preset or fine-tune with the two sliders;
+changes apply immediately, even mid-call, and are remembered.
+
+| Goal | Pitch | Voice body (formants) |
+|---|---|---|
+| Female -> Male (natural) | -7 st | x0.86 |
+| Female -> Male (deeper) | -9 st | x0.80 |
+| Male -> Female (natural) | +6 st | x1.16 |
+| Male -> Female (higher) | +8 st | x1.22 |
+
+Use **Test my voice** to record 5 seconds and hear the original and the changed voice before calling.
+If it sounds like a "cartoon", lower the pitch change and keep the formant change; if it sounds
+muffled, bring the formant slider back toward x1.00.
 
 ## Known limits
 - Customers' own calls to the rep are not handled (outbound only).
-- Pitch shifting is a signal-processing effect, not AI voice conversion: it sounds natural at
-  moderate settings but is recognisably processed at large ones. Test with real calls.
+- This is a signal-processing voice changer, not AI voice conversion: it sounds natural at moderate
+  settings (up to about 7-8 semitones) but is recognisably processed at large ones. Latency is about 55 ms.
 - Indian numbers via Twilio use an international caller ID that Indian carriers may flag; see the
   pricing/compliance discussion. To move to an Indian provider, implement `CallProvider`.

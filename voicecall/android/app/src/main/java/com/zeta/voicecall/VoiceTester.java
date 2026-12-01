@@ -9,7 +9,7 @@ import android.media.MediaRecorder;
 /**
  * Offline voice test, no phone call or Twilio needed: records a few seconds from the
  * microphone, then plays back the original followed by the changed voice, using the
- * same {@link PitchShifter} as real calls.
+ * same {@link VoiceMorph} as real calls.
  */
 public final class VoiceTester {
     public interface Callback {
@@ -24,15 +24,15 @@ public final class VoiceTester {
     private VoiceTester() { }
 
     /** Runs on its own thread; callbacks arrive on that thread. */
-    public static void run(final float semitones, final Callback cb) {
+    public static void run(final float semitones, final float formant, final Callback cb) {
         new Thread(() -> {
             try {
                 cb.onStatus("Speak now for " + SECONDS + " seconds...");
                 short[] original = record(SECONDS);
 
                 short[] changed = original.clone();
-                PitchShifter shifter = new PitchShifter(SAMPLE_RATE, 30f);
-                shifter.setSemitones(semitones);
+                VoiceMorph shifter = new VoiceMorph();
+                shifter.setParams(semitones, formant);
                 short[] frame = new short[FRAME];
                 for (int i = 0; i + FRAME <= changed.length; i += FRAME) {
                     System.arraycopy(changed, i, frame, 0, FRAME);

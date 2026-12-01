@@ -17,7 +17,7 @@ import java.nio.ByteOrder;
 
 /**
  * Twilio audio device that captures the microphone, runs it through
- * {@link PitchShifter} and hands the changed audio to Twilio. The caller on the
+ * {@link VoiceMorph} and hands the changed audio to Twilio. The caller on the
  * other end only ever hears the shifted voice; playback of their voice is untouched.
  *
  * Format is 16 kHz mono PCM16 in 10 ms frames.
@@ -27,7 +27,7 @@ public class VoiceChangerAudioDevice implements AudioDevice {
     private static final int FRAME_SAMPLES = SAMPLE_RATE / 100; // 10 ms
     private static final int FRAME_BYTES = FRAME_SAMPLES * 2;
 
-    private final PitchShifter shifter = new PitchShifter(SAMPLE_RATE, 30f);
+    private final VoiceMorph morph = new VoiceMorph();
 
     private AudioRecord record;
     private AudioTrack track;
@@ -38,8 +38,9 @@ public class VoiceChangerAudioDevice implements AudioDevice {
     private Thread captureThread;
     private Thread renderThread;
 
-    public void setSemitones(float semitones) {
-        shifter.setSemitones(semitones);
+    /** Takes effect immediately, even mid-call. */
+    public void setVoice(float semitones, float formantRatio) {
+        morph.setParams(semitones, formantRatio);
     }
 
     // ---- capture (microphone -> shifter -> Twilio) -------------------------------------
@@ -93,7 +94,7 @@ public class VoiceChangerAudioDevice implements AudioDevice {
                 if (read != FRAME_BYTES) continue;
                 bytes.rewind();
                 bytes.asShortBuffer().get(pcm);
-                shifter.process(pcm, FRAME_SAMPLES);
+                morph.process(pcm, FRAME_SAMPLES);
                 bytes.rewind();
                 bytes.asShortBuffer().put(pcm);
                 bytes.rewind();
