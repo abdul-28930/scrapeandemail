@@ -120,18 +120,24 @@ const DATA={
       {n:'General Schools',s:'planned',d:'General education schools.'},
       {n:'Universities',s:'planned',d:'Universities.'},
       {n:'Other Educational Institutions',s:'planned',d:'Other educational institutions, Islamic and general.'}]}]},
-  {n:'Media & Entertainment',col:COLORS.media,font:FONTS.media,s:'planned',open:true,d:'Media and entertainment division, under Kagune.',c:[
-    {n:'Kagune',sub:'Media & entertainment',s:'planned',open:true,d:'Media brand across Instagram, YouTube, Facebook, Twitter and Discord, with Kagune News, Kagune Food, Kagune Sports, etc.',c:[
-      {n:'Kagune News',s:'planned',d:'News channel.'},
-      {n:'Kagune Food',s:'planned',d:'Food channel.'},
-      {n:'Kagune Sports',s:'planned',d:'Sports channel.'},
-      {n:'…and more',s:'planned',d:'More Kagune channels to come.'},
+  {n:'Media & Entertainment',col:COLORS.media,rad:640,font:FONTS.media,s:'planned',open:true,d:'Media and entertainment division, under Kagune.',c:[
+    {n:'Kagune',sub:'Media & entertainment',s:'planned',open:true,d:'Media brand with nine channels (News, Food, Sports, Tech, Entertainment, Gaming, Travel, Lifestyle, Business) across Instagram, YouTube, Facebook, Twitter and Discord.',c:[
       {n:'Platforms',s:'planned',open:true,d:'Instagram, YouTube, Facebook, Twitter and Discord.',c:[
         {n:'Instagram',s:'planned',d:'Platform.'},
         {n:'YouTube',s:'planned',d:'Platform.'},
         {n:'Facebook',s:'planned',d:'Platform.'},
         {n:'Twitter',s:'planned',d:'Platform.'},
-        {n:'Discord',s:'planned',d:'Platform.'}]}]}]},
+        {n:'Discord',s:'planned',d:'Platform.'}]},
+      {n:'Channels',sub:'Content verticals',s:'planned',open:true,d:'Kagune channels: News, Food, Sports, Tech, Entertainment, Gaming, Travel, Lifestyle and Business.',c:[
+        {n:'Kagune News',s:'planned',d:'News channel.'},
+        {n:'Kagune Food',s:'planned',d:'Food channel.'},
+        {n:'Kagune Sports',s:'planned',d:'Sports channel.'},
+        {n:'Kagune Tech',s:'planned',d:'Technology channel.'},
+        {n:'Kagune Entertainment',s:'planned',d:'Entertainment channel.'},
+        {n:'Kagune Gaming',s:'planned',d:'Gaming and esports channel.'},
+        {n:'Kagune Travel',s:'planned',d:'Travel channel.'},
+        {n:'Kagune Lifestyle',s:'planned',d:'Lifestyle channel.'},
+        {n:'Kagune Business',s:'planned',d:'Business and finance channel.'}]}]}]},
   {n:'Medical',col:COLORS.med,font:FONTS.med,s:'tbd',open:true,d:'Medical division. Brand name to be decided.',c:[
     {n:'Name to be decided',sub:'Hospital brand',s:'tbd',open:true,d:'Multispeciality, multinational hospitals. The brand name is still to be decided.',c:[
       {n:'Multispeciality Hospitals',s:'planned',d:'Multispeciality hospitals.'},
@@ -161,11 +167,11 @@ const desc=n=>n.kids.flatMap(k=>[k,...desc(k)]);
 function layout(){
   root.x=root.y=0;
   const k=root.kids.length;
-  root.kids.forEach((n,i)=>{n.ang=-Math.PI/2+i*2*Math.PI/k;n.x=Math.cos(n.ang)*470;n.y=Math.sin(n.ang)*470});
+  root.kids.forEach((n,i)=>{n.ang=-Math.PI/2+i*2*Math.PI/k;const R=n.rad||470;n.x=Math.cos(n.ang)*R;n.y=Math.sin(n.ang)*R});
   (function place(n){
     const c=n.kids.length; if(!c||n===root){if(n===root)n.kids.forEach(place);return}
-    const span=c===1?0:Math.max(1.5,Math.min(Math.PI*0.95,0.5*c));
-    const r=Math.max(n.level===1?290:200,c>1?c*110/Math.max(span,.01):0)+(n.logo?90:0);
+    const span=c===1?0:Math.max(n.level===2?2.1:1.5,Math.min(Math.PI*0.95,0.5*c));
+    const r=Math.max(n.level===1?290:n.level===2?300:210,c>1?c*110/Math.max(span,.01):0)+(n.logo?90:0);
     n.kids.forEach((m,i)=>{
       m.ang=n.ang+(c===1?0:-span/2+span*i/(c-1));
       m.x=n.x+Math.cos(m.ang)*r;m.y=n.y+Math.sin(m.ang)*r;place(m)});
