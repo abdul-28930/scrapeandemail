@@ -81,7 +81,7 @@ button:hover{border-color:var(--gold);color:var(--gold)}
 /* ============ EDIT YOUR COMPANY HERE ============
    status: live | planned | tbd   ·  open: start expanded
    Rename the "Product" placeholders with the real Zeta Labs products. */
-const COLORS={software:'#4da3ff',food:'#ff9f43',edu:'#3ecf8e',media:'#d96bff',med:'#ff5d73',estate:'#e5c158'};
+const COLORS={software:'#4da3ff',food:'#ff9f43',edu:'#3ecf8e',media:'#d96bff',med:'#ff5d73',estate:'#e5c158',hosp:'#2ec4d6'};
 const products=Array.from({length:11},(_,i)=>({n:'Product '+String(i+1).padStart(2,'0'),s:'live',d:'Replace with the real product name and a one-line description.'}));
 const DATA={
   n:'Abdul Salam & Co',sub:'Parent company',d:'The parent company: software, food, education, media, healthcare and real estate under one roof.',open:true,
@@ -91,6 +91,12 @@ const DATA={
       ...products,
       {n:'More to come',s:'planned',d:'New products are in the pipeline.'}]},
     {n:'Al Noor Groups',sub:'Partner',s:'live',d:'Strategic partner of Zeta Labs.'}]},
+  {n:'Hospitality',col:COLORS.hosp,s:'planned',d:'Hospitality industry arm, built with Al Noor Groups.',open:true,c:[
+    {n:'Zeta Suites',sub:'with Al Noor Groups',s:'planned',d:'Hotels and serviced apartments, in partnership with Al Noor Groups.',c:[
+      {n:'Hotels',s:'planned',d:'Hotel properties.'},
+      {n:'Serviced Apartments',s:'planned',d:'Serviced apartment properties.'}]},
+    {n:'Zeta Marketing Consultancy',sub:'with Al Noor Groups',s:'planned',d:'Consultancy for the hospitality industry, in partnership with Al Noor Groups.',c:[
+      {n:'Revenue Management',s:'planned',d:'Revenue management for the hospitality industry.'}]}]},
   {n:'Food',col:COLORS.food,s:'planned',d:'Food and hospitality business.',open:true,c:[
     {n:'Al Taj',sub:'Food parent company',s:'planned',d:'Parent brand for every food outlet in the group.',c:[
       {n:'Ice Cream',s:'planned',d:'Ice cream outlets.'},
