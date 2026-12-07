@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Abdul Salam & Co — Roadmap</title>
+<meta name="claude:search" content="Interactive, draggable mindmap of the Abdul Salam & Co group roadmap. Pan, zoom, drag nodes and tap a node to expand its subsidiaries and read details. Dark, gold-accented corporate site; also a company structure or org map.">
+<style>
+:root{--bg:#07090d;--ink:#eef0f4;--mut:#8b93a3;--gold:#d9b46a;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;
+  background:radial-gradient(1200px 800px at 50% 45%,#121826 0%,#07090d 70%)}
+#stage.pan{cursor:grabbing}
+#stage::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.edge{fill:none;stroke-width:2;opacity:.55;transition:opacity .3s}
+.edge.hide{opacity:0}
+.node{position:absolute;transform:translate(-50%,-50%);cursor:pointer;user-select:none;-webkit-user-select:none;
+  white-space:nowrap;text-align:center;transition:opacity .3s,filter .2s;touch-action:none}
+.node.hide{opacity:0;pointer-events:none}
+.node .pill{display:flex;align-items:center;gap:8px;border-radius:999px;border:1.5px solid var(--c);
+  background:color-mix(in srgb,var(--c) 14%,#0b0f17);padding:8px 16px;font-size:14px;font-weight:600;
+  box-shadow:0 0 0 0 var(--c);transition:box-shadow .25s,background .25s}
+.node:hover .pill,.node.sel .pill{box-shadow:0 0 24px -4px var(--c);background:color-mix(in srgb,var(--c) 26%,#0b0f17)}
+.node.dragging{cursor:grabbing;z-index:50}
+.node.l1 .pill{font-size:17px;padding:11px 22px;background:color-mix(in srgb,var(--c) 22%,#0b0f17)}
+.node .sub{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:1px}
+.node .badge{font-size:11px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 6px;line-height:16px}
+.node.l3 .pill{font-size:12.5px;padding:6px 12px;font-weight:500}
+.node.root{z-index:10}
+.node.root .pill{flex-direction:column;gap:0;padding:20px 34px;font-size:24px;letter-spacing:.02em;border-width:2px;
+  background:linear-gradient(160deg,#241c0c,#0b0f17);box-shadow:0 0 60px -10px var(--c)}
+.node.root .sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.node.tbd .pill{border-style:dashed}
+header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 20px;pointer-events:none;z-index:100}
+header>*{pointer-events:auto}
+.brand{font-weight:700;letter-spacing:.04em}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-size:13px;color:var(--ink);background:rgba(20,26,38,.85);border:1px solid var(--line);
+  border-radius:10px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{border-color:var(--gold);color:var(--gold)}
+#panel{position:fixed;right:18px;bottom:18px;width:min(360px,calc(100vw - 36px));z-index:100;
+  background:rgba(14,19,29,.92);border:1px solid var(--line);border-top:3px solid var(--c,var(--gold));border-radius:16px;
+  padding:18px 20px;backdrop-filter:blur(12px);transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
+#panel.on{transform:none;opacity:1;pointer-events:auto}
+#panel h2{margin:0 0 2px;font-size:20px}
+#panel .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--gold));font-weight:700}
+#panel p{margin:10px 0 0;color:#c4cad6;font-size:14px;line-height:1.5}
+#panel .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#panel .chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
+#panel .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;padding:4px 8px}
+.hint{position:fixed;left:20px;bottom:18px;font-size:12px;color:var(--mut);z-index:90;max-width:340px;line-height:1.5}
+@media(max-width:640px){.hint{display:none}header{padding:10px 12px}.brand small{display:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><svg id="edges" width="1" height="1"></svg></div></div>
+
+<header>
+  <div class="brand">ABDUL SALAM &amp; CO<small>Group roadmap</small></div>
+  <div class="btns">
+    <button id="bExpand">Expand all</button>
+    <button id="bCollapse">Collapse</button>
+    <button id="bReset">Reset layout</button>
+    <button id="bFit">Fit</button>
+    <button id="bIn" aria-label="Zoom in">+</button>
+    <button id="bOut" aria-label="Zoom out">−</button>
+  </div>
+</header>
+
+<div class="hint">Drag any bubble to move it (its branch follows; hold Shift to move just one). Drag the background to pan, scroll or pinch to zoom, tap a bubble to open or close its branch.</div>
+
+<aside id="panel"><button class="x" aria-label="Close">×</button><div class="tag"></div><h2></h2><p></p><div class="chips"></div></aside>
+
+<script>
+/* ============ EDIT YOUR COMPANY HERE ============
+   status: live | planned | tbd   ·  open: start expanded
+   Rename the "Product" placeholders with the real Zeta Labs products. */
+const COLORS={software:'#4da3ff',food:'#ff9f43',edu:'#3ecf8e',media:'#d96bff',med:'#ff5d73',estate:'#e5c158'};
+const products=Array.from({length:11},(_,i)=>({n:'Product '+String(i+1).padStart(2,'0'),s:'live',d:'Replace with the real product name and a one-line description.'}));
+const DATA={
+  n:'Abdul Salam & Co',sub:'Parent company',d:'The parent company: software, food, education, media, healthcare and real estate under one roof.',open:true,
+  c:[
+  {n:'Software',col:COLORS.software,s:'live',d:'Technology arm of the group.',open:true,c:[
+    {n:'Zeta Labs',sub:'with Al Noor Groups',s:'live',d:'Software company built in partnership with Al Noor Groups. 11 products so far, with more on the way.',badge:'11',c:[
+      ...products,
+      {n:'More to come',s:'planned',d:'New products are in the pipeline.'}]},
+    {n:'Al Noor Groups',sub:'Partner',s:'live',d:'Strategic partner of Zeta Labs.'}]},
+  {n:'Food',col:COLORS.food,s:'planned',d:'Food and hospitality business.',open:true,c:[
+    {n:'Al Taj',sub:'Food parent company',s:'planned',d:'Parent brand for every food outlet in the group.',c:[
+      {n:'Ice Cream',s:'planned',d:'Ice cream outlets.'},
+      {n:'Bakery',s:'planned',d:'Bakery outlets.'},
+      {n:'Café',s:'planned',d:'Café outlets.'},
+      {n:'Restaurants',s:'planned',d:'Restaurant outlets.'}]}]},
+  {n:'Education',col:COLORS.edu,s:'planned',d:'Schools, universities and other institutions, mainly Islamic with general education too.',open:true,c:[
+    {n:'Al Nuha',sub:'Education parent',s:'planned',d:'Parent brand for the education institutions.',c:[
+      {n:'Islamic Schools',s:'planned',d:'Schools with an Islamic curriculum.'},
+      {n:'General Schools',s:'planned',d:'Schools with a general curriculum.'},
+      {n:'Universities',s:'planned',d:'Higher education.'},
+      {n:'Other Institutions',s:'planned',d:'Colleges, institutes and training centres.'}]}]},
+  {n:'Media & Entertainment',col:COLORS.media,s:'planned',d:'Digital media network.',open:true,c:[
+    {n:'Kagune',sub:'Media parent',s:'planned',d:'Parent brand for all media channels.',c:[
+      {n:'Kagune News',s:'planned',d:'News channel.'},
+      {n:'Kagune Food',s:'planned',d:'Food content channel.'},
+      {n:'Kagune Sports',s:'planned',d:'Sports channel.'},
+      {n:'& more verticals',s:'planned',d:'More channels to come.'},
+      {n:'Instagram',s:'planned',d:'Platform.'},
+      {n:'YouTube',s:'planned',d:'Platform.'},
+      {n:'Facebook',s:'planned',d:'Platform.'},
+      {n:'X / Twitter',s:'planned',d:'Platform.'},
+      {n:'Discord',s:'planned',d:'Community platform.'}]}]},
+  {n:'Medical',col:COLORS.med,s:'tbd',d:'Healthcare division. Brand name still to be decided.',open:true,c:[
+    {n:'Name to be decided',s:'tbd',d:'Parent brand for the hospital network.',c:[
+      {n:'Multispeciality Hospitals',s:'planned',d:'Full-service hospitals across specialities.'},
+      {n:'Multinational Network',s:'planned',d:'Hospitals in multiple countries.'}]}]},
+  {n:'Real Estate, Logistics & More',col:COLORS.estate,s:'planned',d:'Property, logistics and miscellaneous ventures.',open:true,c:[
+    {n:'Al Ismail Group',sub:'Parent brand',s:'planned',d:'Working name for the real estate, logistics and miscellaneous arm.',c:[
+      {n:'Real Estate',s:'planned',d:'Property development and holdings.'},
+      {n:'Logistics',s:'planned',d:'Transport and supply chain.'},
+      {n:'Miscellaneous',s:'planned',d:'Other ventures.'}]}]}
+  ]};
+/* ================================================ */
+
+const $=s=>document.querySelector(s), stage=$('#stage'), world=$('#world'), svg=$('#edges'), panel=$('#panel');
+const NS='http://www.w3.org/2000/svg', GOLD='#d9b46a';
+const nodes=[];
+function build(d,parent,level,color){
+  const o={...d,parent,level,kids:[],x:0,y:0,open:!!d.open};
+  o.color=level===0?GOLD:level===1?d.col:color;
+  nodes.push(o);
+  (Array.isArray(d.c)?d.c:[]).forEach(k=>o.kids.push(build(k,o,level+1,o.color)));
+  return o;
+}
+const root=build(DATA,null,0,GOLD);
+const desc=n=>n.kids.flatMap(k=>[k,...desc(k)]);
+
+function layout(){
+  root.x=root.y=0;
+  const k=root.kids.length;
+  root.kids.forEach((n,i)=>{n.ang=-Math.PI/2+i*2*Math.PI/k;n.x=Math.cos(n.ang)*330;n.y=Math.sin(n.ang)*330});
+  (function place(n){
+    const c=n.kids.length; if(!c||n===root){if(n===root)n.kids.forEach(place);return}
+    const span=Math.min(Math.PI*0.95,c===1?0:0.5*c);
+    const r=Math.max(n.level===1?210:190,c>1?c*110/Math.max(span,.01):0);
+    n.kids.forEach((m,i)=>{
+      m.ang=n.ang+(c===1?0:-span/2+span*i/(c-1));
+      m.x=n.x+Math.cos(m.ang)*r;m.y=n.y+Math.sin(m.ang)*r;place(m)});
+  })(root);
+}
+layout();
+
+nodes.forEach(n=>{
+  const e=document.createElement('div');
+  e.className='node l'+Math.min(n.level,3)+(n.level===0?' root':'')+(n.s==='tbd'?' tbd':'');
+  e.style.setProperty('--c',n.color);
+  const hasK=n.kids.length;
+  e.innerHTML='<div class="pill"><span>'+n.n.replace(/&/g,'&amp;')+(n.sub?'<span class="sub">'+n.sub+'</span>':'')+'</span>'+(n.badge?'<span class="badge">'+n.badge+'</span>':'')+'</div>';
+  if(n.level===0){e.querySelector('.pill').innerHTML='<span>'+n.n.replace(/&/g,'&amp;')+'</span><span class="sub">'+n.sub+'</span>'}
+  n.el=e;world.appendChild(e);
+  if(n.parent){n.edge=document.createElementNS(NS,'path');n.edge.setAttribute('class','edge');n.edge.setAttribute('stroke',n.color);svg.appendChild(n.edge)}
+});
+
+function visible(n){for(let p=n.parent;p;p=p.parent)if(!p.open)return false;return true}
+function paint(n){
+  n.el.style.left=n.x+'px';n.el.style.top=n.y+'px';
+  if(n.edge){const p=n.parent,dx=n.x-p.x,dy=n.y-p.y,mx=p.x+dx*.5,my=p.y+dy*.5,nx=-dy*.12,ny=dx*.12;
+    n.edge.setAttribute('d','M'+p.x+' '+p.y+' Q'+(mx+nx)+' '+(my+ny)+' '+n.x+' '+n.y)}
+}
+function refresh(){nodes.forEach(n=>{const v=visible(n);n.el.classList.toggle('hide',!v);if(n.edge)n.edge.classList.toggle('hide',!v);
+  const b=n.el.querySelector('.sub');paint(n)})}
+refresh();
+
+/* camera */
+let cam={x:0,y:0,k:1};
+const applyCam=()=>world.style.transform='translate('+cam.x+'px,'+cam.y+'px) scale('+cam.k+')';
+function fit(){
+  const vis=nodes.filter(visible);let a=1e9,b=1e9,c=-1e9,d=-1e9;
+  vis.forEach(n=>{a=Math.min(a,n.x-90);b=Math.min(b,n.y-40);c=Math.max(c,n.x+90);d=Math.max(d,n.y+40)});
+  const W=innerWidth,H=innerHeight,k=Math.min(1.2,Math.min((W-60)/(c-a),(H-140)/(d-b)));
+  cam.k=k;cam.x=W/2-(a+c)/2*k;cam.y=H/2+20-(b+d)/2*k;applyCam();
+}
+function zoomAt(f,px,py){const nk=Math.max(.2,Math.min(2.5,cam.k*f));f=nk/cam.k;cam.x=px-(px-cam.x)*f;cam.y=py-(py-cam.y)*f;cam.k=nk;applyCam()}
+fit();addEventListener('resize',fit);
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+
+/* pointers: drag nodes, pan background, pinch */
+const ptrs=new Map();let drag=null,pan=null,pinch=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('header,#panel'))return;
+  stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){drag=pan=null;const [p,q]=[...ptrs.values()];pinch={d:Math.hypot(p.x-q.x,p.y-q.y)};return}
+  const el=e.target.closest('.node');
+  if(el){const n=nodes.find(m=>m.el===el);
+    drag={n,sx:e.clientX,sy:e.clientY,moved:false,set:e.shiftKey?[n]:[n,...desc(n)],o:null};drag.o=drag.set.map(m=>[m.x,m.y])}
+  else{pan={sx:e.clientX,sy:e.clientY,cx:cam.x,cy:cam.y};stage.classList.add('pan')}
+});
+stage.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const [p,q]=[...ptrs.values()],d=Math.hypot(p.x-q.x,p.y-q.y);
+    zoomAt(d/pinch.d,(p.x+q.x)/2,(p.y+q.y)/2);pinch.d=d;return}
+  if(drag){const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;drag.n.el.classList.add('dragging')}
+    if(drag.moved){drag.set.forEach((m,i)=>{m.x=drag.o[i][0]+dx/cam.k;m.y=drag.o[i][1]+dy/cam.k;paint(m)});
+      drag.n.kids.forEach(paint)}}
+  else if(pan){cam.x=pan.cx+e.clientX-pan.sx;cam.y=pan.cy+e.clientY-pan.sy;applyCam()}
+});
+function up(e){
+  ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+  if(drag){drag.n.el.classList.remove('dragging');if(!drag.moved)tap(drag.n);drag=null}
+  if(pan){pan=null;stage.classList.remove('pan')}
+}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+
+/* tap: select + toggle branch + details */
+let sel=null;
+function tap(n){
+  if(n.kids.length&&n.level>0)n.open=!n.open;
+  if(n.level===0)n.open=true;
+  refresh();show(n);
+}
+function show(n){
+  if(sel)sel.el.classList.remove('sel');sel=n;n.el.classList.add('sel');
+  panel.style.setProperty('--c',n.color);
+  const st={live:'Live',planned:'Planned',tbd:'Name to be decided'}[n.s]||'';
+  panel.querySelector('.tag').textContent=(n.level===0?'Parent company':st)+(n.parent&&n.level>1?' · '+n.parent.n:'');
+  panel.querySelector('h2').textContent=n.n;
+  panel.querySelector('p').textContent=n.d||'';
+  panel.querySelector('.chips').innerHTML=n.kids.slice(0,14).map(k=>'<span>'+k.n.replace(/&/g,'&amp;')+'</span>').join('');
+  panel.classList.add('on');
+}
+panel.querySelector('.x').onclick=()=>{panel.classList.remove('on');if(sel)sel.el.classList.remove('sel');sel=null};
+
+/* buttons */
+$('#bFit').onclick=fit;
+$('#bIn').onclick=()=>zoomAt(1.25,innerWidth/2,innerHeight/2);
+$('#bOut').onclick=()=>zoomAt(.8,innerWidth/2,innerHeight/2);
+$('#bExpand').onclick=()=>{nodes.forEach(n=>n.open=true);refresh();fit()};
+$('#bCollapse').onclick=()=>{nodes.forEach(n=>n.open=n.level===0);refresh();fit()};
+$('#bReset').onclick=()=>{layout();nodes.forEach(n=>n.open=n.level<2||!!n.__o);refresh();fit()};
+</script>
+</body>
+</html>
