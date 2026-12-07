@@ -6,75 +6,66 @@
 <title>Abdul Salam & Co — Roadmap</title>
 <meta name="claude:search" content="Interactive, draggable mindmap of the Abdul Salam & Co group roadmap. Pan, zoom, drag nodes and tap a node to expand its subsidiaries and read details. Dark, gold-accented corporate site; also a company structure or org map.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@600;800&family=Cinzel:wght@600;800&family=Bungee&family=Share+Tech+Mono&family=Rubik+Glitch&family=Exo+2:wght@600;800&family=Michroma&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@600;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05060d;--ink:#e8f6ff;--mut:#7f8fb0;--gold:#fcee0a;--cy:#00f0ff;--mg:#ff2bd6;--line:rgba(0,240,255,.22)}
+:root{--bg:#f5f2ec;--ink:#14213d;--mut:#5f6b7e;--gold:#b8892f;--line:#d9d3c7}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Rajdhani,system-ui,sans-serif}
-#stage{position:fixed;inset:0;touch-action:none;cursor:grab;
-  background:radial-gradient(1100px 760px at 50% 45%,#12102a 0%,#05060d 72%)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;background:radial-gradient(1100px 760px at 50% 45%,#fbf9f4 0%,#efeae0 80%)}
 #stage.pan{cursor:grabbing}
-#stage::before{content:"";position:absolute;inset:-60px;pointer-events:none;opacity:.55;
-  background-image:linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.07) 1px,transparent 1px);
-  background-size:56px 56px;animation:grid 9s linear infinite}
-@keyframes grid{to{transform:translate(56px,56px)}}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;animation:flick 6s steps(1) infinite}
-@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.7}95%{opacity:1}97%{opacity:.8}}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;
+  background-image:radial-gradient(rgba(20,33,61,.12) 1px,transparent 1px);background-size:28px 28px}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.edge{fill:none;stroke-width:2;opacity:.8;stroke-dasharray:7 9;animation:flow 1.1s linear infinite;
-  filter:drop-shadow(0 0 4px currentColor);transition:opacity .3s}
-@keyframes flow{to{stroke-dashoffset:-32}}
+.edge{fill:none;stroke-width:2;opacity:.55;transition:opacity .35s}
 .edge.hide{opacity:0}
 .node{position:absolute;transform:translate(-50%,-50%);cursor:pointer;user-select:none;-webkit-user-select:none;
   white-space:nowrap;text-align:center;transition:opacity .35s;touch-action:none}
 .node.hide{opacity:0;pointer-events:none}
-.node .pill{display:flex;align-items:center;gap:8px;border-radius:3px;border:1.5px solid var(--c);color:#fff;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#070812),#070812);padding:8px 16px;font-size:14px;font-weight:600;
-  text-shadow:0 0 8px var(--c);box-shadow:0 0 14px -2px var(--c),inset 0 0 12px -6px var(--c);
-  animation:float var(--d,7s) ease-in-out var(--dl,0s) infinite;transition:box-shadow .25s}
-@keyframes float{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--fx,4px),var(--fy,-7px))}
-  50%{transform:translate(0,calc(var(--fy,-7px)*-.8))}75%{transform:translate(calc(var(--fx,4px)*-1),calc(var(--fy,-7px)*.4))}}
-.node:hover .pill,.node.sel .pill{box-shadow:0 0 30px 2px var(--c),inset 0 0 16px -4px var(--c)}
+.node .pill{display:flex;align-items:center;gap:8px;border-radius:10px;border:1.5px solid var(--c);border-left-width:5px;
+  background:#fff;color:var(--ink);padding:8px 16px;font-size:14px;font-weight:600;
+  box-shadow:0 2px 10px rgba(20,33,61,.10);animation:float var(--d,7s) ease-in-out var(--dl,0s) infinite;transition:box-shadow .25s}
+@keyframes float{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--fx,3px),var(--fy,-5px))}
+  50%{transform:translate(0,calc(var(--fy,-5px)*-.8))}75%{transform:translate(calc(var(--fx,3px)*-1),calc(var(--fy,-5px)*.4))}}
+.node:hover .pill,.node.sel .pill{box-shadow:0 6px 22px rgba(20,33,61,.22)}
 .node.dragging{cursor:grabbing;z-index:50}.node.dragging .pill{animation-play-state:paused}
-.node.l1 .pill{font-size:18px;padding:11px 22px;letter-spacing:.04em}
-.node .sub{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:2px;font-family:Rajdhani,sans-serif;text-shadow:none;letter-spacing:.06em}
-.node .badge{font-size:11px;font-weight:700;color:#000;background:var(--c);border-radius:2px;padding:0 6px;line-height:16px;text-shadow:none}
-.node.l3 .pill{font-size:12.5px;padding:6px 12px}
+.node.l1 .pill{font-size:18px;padding:11px 22px;background:var(--c);color:#fff;border-color:var(--c)}
+.node .sub{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:2px;font-family:"Libre Franklin",sans-serif}
+.node.l1 .sub{color:rgba(255,255,255,.85)}
+.node .badge{font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:0 7px;line-height:17px}
+.node.l3 .pill{font-size:13.5px;padding:6px 12px}
 .node.root{z-index:10}
-.node.root .pill{flex-direction:column;gap:0;padding:20px 36px;font-size:26px;letter-spacing:.06em;border-width:2px;
-  background:linear-gradient(160deg,#241f02,#070812);box-shadow:0 0 50px -8px var(--c),inset 0 0 24px -10px var(--c);
-  animation:float 8s ease-in-out infinite,glitch 5s steps(1) infinite}
-@keyframes glitch{0%,90%,100%{text-shadow:0 0 10px var(--c)}91%{text-shadow:3px 0 var(--mg),-3px 0 var(--cy)}93%{text-shadow:-3px 1px var(--mg),3px -1px var(--cy)}95%{text-shadow:0 0 10px var(--c)}}
-.node.root .sub{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cy)}
+.node.root .pill{flex-direction:column;gap:2px;padding:20px 38px;font-size:27px;border-width:2px;border-left-width:2px;border-radius:14px;
+  background:#14213d;color:#fff;border-color:var(--gold);box-shadow:0 10px 40px rgba(20,33,61,.35);animation:float 9s ease-in-out infinite}
+.node.root .sub{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e3c27a}
 .node.tbd .pill{border-style:dashed}
-.logo{display:block;height:40px;mix-blend-mode:screen;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
-.node.logoOnly .logo{height:54px}
-.lt{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.node.hasLogo .pill{background:#0b1220;color:#fff;border-color:#0b1220;border-left-color:var(--c)}
+.node.hasLogo .sub{color:#aeb9cc}
+.logo{display:block;height:36px;mix-blend-mode:screen}
+.lt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
 header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 20px;pointer-events:none;z-index:100}
+  padding:14px 22px;pointer-events:none;z-index:100}
 header>*{pointer-events:auto}
-.brand{font:400 18px Audiowide,sans-serif;letter-spacing:.08em;text-shadow:0 0 10px var(--cy)}
-.brand small{display:block;font:500 11px Rajdhani,sans-serif;color:var(--cy);letter-spacing:.3em;text-transform:uppercase;text-shadow:none}
+.brand{font:700 20px "Playfair Display",serif;letter-spacing:.02em}
+.brand small{display:block;font:500 11px "Libre Franklin",sans-serif;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;margin-top:2px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-button{font:600 13px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cy);background:rgba(5,8,20,.8);
-  border:1px solid var(--cy);border-radius:2px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 0 10px -4px var(--cy)}
-button:hover{color:#000;background:var(--cy)}
-#panel{position:fixed;right:18px;bottom:18px;width:min(360px,calc(100vw - 36px));z-index:100;
-  background:rgba(6,8,20,.92);border:1px solid var(--c,var(--cy));border-left:4px solid var(--c,var(--cy));border-radius:2px;
-  box-shadow:0 0 26px -6px var(--c,var(--cy));padding:18px 20px;backdrop-filter:blur(12px);
-  transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
+button{font:500 13px "Libre Franklin",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:7px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+#panel{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));max-height:60vh;overflow:auto;z-index:100;
+  background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));border-radius:12px;
+  box-shadow:0 12px 40px rgba(20,33,61,.2);padding:18px 20px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
 #panel.on{transform:none;opacity:1;pointer-events:auto}
-#panel h2{margin:0 0 2px;font-size:22px;text-shadow:0 0 10px var(--c)}
-#panel .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--cy));font-weight:700}
-#panel p{margin:10px 0 0;color:#c4d4ea;font-size:15px;line-height:1.45}
+#panel h2{margin:0 0 2px;font:700 22px "Playfair Display",serif}
+#panel .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--gold));font-weight:700}
+#panel p{margin:10px 0 0;color:#38445a;font-size:14px;line-height:1.55}
 #panel .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#panel .chips span{font-size:12px;border:1px solid var(--line);border-radius:2px;padding:3px 10px;color:var(--mut)}
-#panel .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;padding:4px 8px;box-shadow:none}
-.hint{position:fixed;left:20px;bottom:18px;font-size:13px;color:var(--mut);z-index:90;max-width:340px;line-height:1.5}
+#panel .chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
+#panel .x{position:absolute;right:8px;top:6px;border:0;background:none;box-shadow:none;font-size:20px;padding:4px 8px;color:var(--mut)}
+#panel .x:hover{background:none;color:var(--ink)}
+.hint{position:fixed;left:22px;bottom:18px;font-size:12.5px;color:var(--mut);z-index:90;max-width:340px;line-height:1.5}
 @media(max-width:640px){.hint{display:none}header{padding:10px 12px}.brand small{display:none}}
-@media(prefers-reduced-motion:reduce){.node .pill,.edge,#stage::before,body::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.node .pill{animation:none!important}}
 </style>
 </head>
 <body>
@@ -92,7 +83,7 @@ button:hover{color:#000;background:var(--cy)}
   </div>
 </header>
 
-<div class="hint">Drag any bubble to move it (its branch follows; hold Shift to move just one). Drag the background to pan, scroll or pinch to zoom, tap a bubble to open or close its branch.</div>
+<div class="hint">Drag any box to move it (its branch follows; hold Shift to move just one). Drag the background to pan, scroll or pinch to zoom, tap a box to open or close its branch.</div>
 
 <aside id="panel"><button class="x" aria-label="Close">×</button><div class="tag"></div><h2></h2><p></p><div class="chips"></div></aside>
 
@@ -100,63 +91,65 @@ button:hover{color:#000;background:var(--cy)}
 /* ============ EDIT YOUR COMPANY HERE ============
    status: live | planned | tbd   ·  open: start expanded
    Rename the "Product" placeholders with the real Zeta Labs products. */
-const COLORS={software:'#00f0ff',food:'#ff7a1a',edu:'#00ff9d',media:'#ff2bd6',med:'#ff3860',estate:'#b6ff3b',hosp:'#ffb800'};
-const FONTS={root:'Audiowide',software:'Orbitron',hosp:'Cinzel',food:'Bungee',edu:'"Share Tech Mono"',media:'"Rubik Glitch"',med:'"Exo 2"',estate:'Michroma'};
+const COLORS={software:'#1f5fbf',food:'#c8571f',edu:'#1f8a5b',media:'#7a3fa0',med:'#c0392b',estate:'#3f6f73',hosp:'#a87a1e'};
+const FONTS={root:'"Playfair Display"',software:'"Space Grotesk"',hosp:'"Cormorant Garamond"',food:'Fraunces',edu:'Merriweather',media:'Montserrat',med:'"Source Sans 3"',estate:'"Libre Franklin"'};
 const products=Array.from({length:11},(_,i)=>({n:'Product '+String(i+1).padStart(2,'0'),s:'live',d:'Replace with the real product name and a one-line description.'}));
 const DATA={
-  n:'Abdul Salam & Co',sub:'Parent company',d:'The parent company: software, food, education, media, healthcare and real estate under one roof.',open:true,
+  n:'Abdul Salam & Co',sub:'Parent company',open:true,
+  d:'Parent company of the group. Divisions: Software (Zeta Labs), Hospitality (Zeta Suites, Zeta Marketing Consultancy), Food (Al Taj), Education (Al Nuha), Media & Entertainment (Kagune), Medical (name to be decided), and Real Estate, Logistics & Miscellaneous (Al Ismail Group).',
   c:[
-  {n:'Software',col:COLORS.software,font:FONTS.software,s:'live',d:'Technology arm of the group.',open:true,c:[
-    {n:'Zeta Labs',logo:'assets/zeta.png',tag:'Labs',sub:'with Al Noor Groups',s:'live',d:'Software company built in partnership with Al Noor Groups. 11 products so far, with more on the way.',badge:'11',c:[
+  {n:'Software',col:COLORS.software,font:FONTS.software,s:'live',open:true,d:'Software division. Zeta Labs, in partnership with Al Noor Group.',c:[
+    {n:'Zeta Labs',logo:'assets/zeta.png',tag:'Labs',sub:'in partnership with Al Noor Group',s:'live',badge:'11',open:false,d:'Software company in partnership with Al Noor Group. 11 products so far, with more to come. Tap to show the products.',c:[
       ...products,
-      {n:'More to come',s:'planned',d:'New products are in the pipeline.'}]},
-    {n:'Al Noor Groups',logo:'assets/al-noor.png',logoOnly:true,sub:'Partner',s:'live',d:'Strategic partner of Zeta Labs.'}]},
-  {n:'Hospitality',col:COLORS.hosp,font:FONTS.hosp,s:'planned',d:'Hospitality industry arm, built with Al Noor Groups.',open:true,c:[
-    {n:'Zeta Suites',logo:'assets/zeta.png',tag:'Suites',sub:'with Al Noor Groups',s:'planned',d:'Hotels and serviced apartments, in partnership with Al Noor Groups.',c:[
-      {n:'Hotels',s:'planned',d:'Hotel properties.'},
-      {n:'Serviced Apartments',s:'planned',d:'Serviced apartment properties.'}]},
-    {n:'Zeta Marketing Consultancy',logo:'assets/zeta.png',tag:'Marketing',sub:'with Al Noor Groups',s:'planned',d:'Consultancy for the hospitality industry, in partnership with Al Noor Groups.',c:[
-      {n:'Revenue Management',s:'planned',d:'Revenue management for the hospitality industry.'}]}]},
-  {n:'Food',col:COLORS.food,font:FONTS.food,s:'planned',d:'Food and hospitality business.',open:true,c:[
-    {n:'Al Taj',sub:'Food parent company',s:'planned',d:'Parent brand for every food outlet in the group.',c:[
-      {n:'Ice Cream',s:'planned',d:'Ice cream outlets.'},
-      {n:'Bakery',s:'planned',d:'Bakery outlets.'},
-      {n:'Café',s:'planned',d:'Café outlets.'},
-      {n:'Restaurants',s:'planned',d:'Restaurant outlets.'}]}]},
-  {n:'Education',col:COLORS.edu,font:FONTS.edu,s:'planned',d:'Schools, universities and other institutions, mainly Islamic with general education too.',open:true,c:[
-    {n:'Al Nuha',sub:'Education parent',s:'planned',d:'Parent brand for the education institutions.',c:[
-      {n:'Islamic Schools',s:'planned',d:'Schools with an Islamic curriculum.'},
-      {n:'General Schools',s:'planned',d:'Schools with a general curriculum.'},
-      {n:'Universities',s:'planned',d:'Higher education.'},
-      {n:'Other Institutions',s:'planned',d:'Colleges, institutes and training centres.'}]}]},
-  {n:'Media & Entertainment',col:COLORS.media,font:FONTS.media,s:'planned',d:'Digital media network.',open:true,c:[
-    {n:'Kagune',sub:'Media parent',s:'planned',d:'Parent brand for all media channels.',c:[
+      {n:'More to come',s:'planned',d:'More products are on the way.'}]},
+    {n:'Al Noor Group',sub:'Partner',s:'live',open:true,d:'Partner of Zeta Labs, Zeta Suites and Zeta Marketing Consultancy.'}]},
+  {n:'Hospitality',col:COLORS.hosp,font:FONTS.hosp,s:'planned',open:true,d:'Hospitality industry division, in partnership with Al Noor Group.',c:[
+    {n:'Zeta Suites',logo:'assets/zeta.png',tag:'Suites',sub:'in partnership with Al Noor Group',s:'planned',open:true,d:'Hotels and serviced apartments, in partnership with Al Noor Group.',c:[
+      {n:'Hotels',s:'planned',d:'Hotels.'},
+      {n:'Serviced Apartments',s:'planned',d:'Serviced apartments.'}]},
+    {n:'Zeta Marketing Consultancy',logo:'assets/zeta.png',tag:'Marketing Consultancy',sub:'in partnership with Al Noor Group',s:'planned',open:true,d:'Revenue management for the hospitality industry, in partnership with Al Noor Group.',c:[
+      {n:'Revenue Management',sub:'for the hospitality industry',s:'planned',d:'Revenue management for the hospitality industry.'}]}]},
+  {n:'Food',col:COLORS.food,font:FONTS.food,s:'planned',open:true,d:'Food division, under the Al Taj parent company.',c:[
+    {n:'Al Taj',sub:'Main food parent company',s:'planned',open:true,d:'Main parent company for food. Under it: ice cream, bakery, café and restaurant outlets.',c:[
+      {n:'Ice Cream Outlets',s:'planned',d:'Ice cream outlets under Al Taj.'},
+      {n:'Bakery Outlets',s:'planned',d:'Bakery outlets under Al Taj.'},
+      {n:'Café Outlets',s:'planned',d:'Café outlets under Al Taj.'},
+      {n:'Restaurant Outlets',s:'planned',d:'Restaurant outlets under Al Taj.'}]}]},
+  {n:'Education',col:COLORS.edu,font:FONTS.edu,s:'planned',open:true,d:'Education division, under Al Nuha.',c:[
+    {n:'Al Nuha',sub:'Mainly Islamic, also general',s:'planned',open:true,d:'Schools, universities and other educational institutions, mainly Islamic and general too.',c:[
+      {n:'Islamic Schools',s:'planned',d:'Schools with an Islamic focus.'},
+      {n:'General Schools',s:'planned',d:'General education schools.'},
+      {n:'Universities',s:'planned',d:'Universities.'},
+      {n:'Other Educational Institutions',s:'planned',d:'Other educational institutions, Islamic and general.'}]}]},
+  {n:'Media & Entertainment',col:COLORS.media,font:FONTS.media,s:'planned',open:true,d:'Media and entertainment division, under Kagune.',c:[
+    {n:'Kagune',sub:'Media & entertainment',s:'planned',open:true,d:'Media brand across Instagram, YouTube, Facebook, Twitter and Discord, with Kagune News, Kagune Food, Kagune Sports, etc.',c:[
       {n:'Kagune News',s:'planned',d:'News channel.'},
-      {n:'Kagune Food',s:'planned',d:'Food content channel.'},
+      {n:'Kagune Food',s:'planned',d:'Food channel.'},
       {n:'Kagune Sports',s:'planned',d:'Sports channel.'},
-      {n:'& more verticals',s:'planned',d:'More channels to come.'},
-      {n:'Instagram',s:'planned',d:'Platform.'},
-      {n:'YouTube',s:'planned',d:'Platform.'},
-      {n:'Facebook',s:'planned',d:'Platform.'},
-      {n:'X / Twitter',s:'planned',d:'Platform.'},
-      {n:'Discord',s:'planned',d:'Community platform.'}]}]},
-  {n:'Medical',col:COLORS.med,font:FONTS.med,s:'tbd',d:'Healthcare division. Brand name still to be decided.',open:true,c:[
-    {n:'Name to be decided',s:'tbd',d:'Parent brand for the hospital network.',c:[
-      {n:'Multispeciality Hospitals',s:'planned',d:'Full-service hospitals across specialities.'},
-      {n:'Multinational Network',s:'planned',d:'Hospitals in multiple countries.'}]}]},
-  {n:'Real Estate, Logistics & More',col:COLORS.estate,font:FONTS.estate,s:'planned',d:'Property, logistics and miscellaneous ventures.',open:true,c:[
-    {n:'Al Ismail Group',sub:'Parent brand',s:'planned',d:'Working name for the real estate, logistics and miscellaneous arm.',c:[
-      {n:'Real Estate',s:'planned',d:'Property development and holdings.'},
-      {n:'Logistics',s:'planned',d:'Transport and supply chain.'},
-      {n:'Miscellaneous',s:'planned',d:'Other ventures.'}]}]}
+      {n:'…and more',s:'planned',d:'More Kagune channels to come.'},
+      {n:'Platforms',s:'planned',open:true,d:'Instagram, YouTube, Facebook, Twitter and Discord.',c:[
+        {n:'Instagram',s:'planned',d:'Platform.'},
+        {n:'YouTube',s:'planned',d:'Platform.'},
+        {n:'Facebook',s:'planned',d:'Platform.'},
+        {n:'Twitter',s:'planned',d:'Platform.'},
+        {n:'Discord',s:'planned',d:'Platform.'}]}]}]},
+  {n:'Medical',col:COLORS.med,font:FONTS.med,s:'tbd',open:true,d:'Medical division. Brand name to be decided.',c:[
+    {n:'Name to be decided',sub:'Hospital brand',s:'tbd',open:true,d:'Multispeciality, multinational hospitals. The brand name is still to be decided.',c:[
+      {n:'Multispeciality Hospitals',s:'planned',d:'Multispeciality hospitals.'},
+      {n:'Multinational Hospitals',s:'planned',d:'Hospitals across multiple countries.'}]}]},
+  {n:'Real Estate, Logistics & Misc.',col:COLORS.estate,font:FONTS.estate,s:'planned',open:true,d:'Real estate, logistics and miscellaneous businesses, under Al Ismail Group.',c:[
+    {n:'Al Ismail Group',sub:'Suggested name',s:'planned',open:true,d:'Suggested parent name for real estate, logistics and miscellaneous. Alternatives: Al Ismail Holdings, Al Ismail Ventures.',c:[
+      {n:'Real Estate',s:'planned',d:'Real estate.'},
+      {n:'Logistics',s:'planned',d:'Logistics.'},
+      {n:'Miscellaneous',s:'planned',d:'Miscellaneous businesses.'}]}]}
   ]};
 /* ================================================ */
 
 const $=s=>document.querySelector(s), stage=$('#stage'), world=$('#world'), svg=$('#edges'), panel=$('#panel');
-const NS='http://www.w3.org/2000/svg', GOLD='#fcee0a';
+const NS='http://www.w3.org/2000/svg', GOLD='#b8892f';
 const nodes=[];
 function build(d,parent,level,color){
-  const o={...d,parent,level,kids:[],x:0,y:0,open:!!d.open};
+  const o={...d,parent,level,kids:[],x:0,y:0,open:!!d.open};o.open0=o.open;
   o.color=level===0?GOLD:level===1?d.col:color;
   o.font=level===0?FONTS.root:level===1?d.font:parent.font;
   nodes.push(o);
@@ -169,11 +162,11 @@ const desc=n=>n.kids.flatMap(k=>[k,...desc(k)]);
 function layout(){
   root.x=root.y=0;
   const k=root.kids.length;
-  root.kids.forEach((n,i)=>{n.ang=-Math.PI/2+i*2*Math.PI/k;n.x=Math.cos(n.ang)*330;n.y=Math.sin(n.ang)*330});
+  root.kids.forEach((n,i)=>{n.ang=-Math.PI/2+i*2*Math.PI/k;n.x=Math.cos(n.ang)*470;n.y=Math.sin(n.ang)*470});
   (function place(n){
     const c=n.kids.length; if(!c||n===root){if(n===root)n.kids.forEach(place);return}
-    const span=Math.min(Math.PI*0.95,c===1?0:0.5*c);
-    const r=Math.max(n.level===1?210:190,c>1?c*110/Math.max(span,.01):0);
+    const span=c===1?0:Math.max(1.5,Math.min(Math.PI*0.95,0.5*c));
+    const r=Math.max(n.level===1?290:200,c>1?c*110/Math.max(span,.01):0)+(n.logo?90:0);
     n.kids.forEach((m,i)=>{
       m.ang=n.ang+(c===1?0:-span/2+span*i/(c-1));
       m.x=n.x+Math.cos(m.ang)*r;m.y=n.y+Math.sin(m.ang)*r;place(m)});
@@ -187,16 +180,16 @@ nodes.forEach(n=>{
   e.style.setProperty('--c',n.color);
   const esc=t=>t.replace(/&/g,'&amp;');
   let label;
-  if(n.logo)label='<img class="logo" src="'+n.logo+'" alt="'+esc(n.n)+'" draggable="false">'+(n.logoOnly?'':'<span class="lt">'+esc(n.tag)+'</span>');
+  if(n.logo)label='<img class="logo" src="'+n.logo+'" alt="'+esc(n.n)+'" draggable="false">'+'<span class="lt">'+esc(n.tag)+'</span>';
   else label='<span>'+esc(n.n)+'</span>';
   const inner=n.logo?'<span style="display:flex;align-items:center;gap:10px">'+label+'</span>':label;
   e.innerHTML='<div class="pill">'+(n.level===0?'<span>'+esc(n.n)+'</span><span class="sub">'+n.sub+'</span>':'<span>'+inner+(n.sub?'<span class="sub">'+esc(n.sub)+'</span>':'')+'</span>')+(n.badge?'<span class="badge">'+n.badge+'</span>':'')+'</div>';
-  if(n.logoOnly)e.classList.add('logoOnly');
+  if(n.logo)e.classList.add('hasLogo');
   const pl=e.firstChild;pl.style.fontFamily=n.font+',sans-serif';
   pl.style.setProperty('--d',(5+Math.random()*5).toFixed(2)+'s');pl.style.setProperty('--dl',(-Math.random()*8).toFixed(2)+'s');
-  pl.style.setProperty('--fx',(Math.random()*8-4).toFixed(1)+'px');pl.style.setProperty('--fy',(-(4+Math.random()*6)).toFixed(1)+'px');
+  pl.style.setProperty('--fx',(Math.random()*6-3).toFixed(1)+'px');pl.style.setProperty('--fy',(-(3+Math.random()*4)).toFixed(1)+'px');
   n.el=e;world.appendChild(e);
-  if(n.parent){n.edge=document.createElementNS(NS,'path');n.edge.setAttribute('class','edge');n.edge.setAttribute('stroke',n.color);n.edge.style.color=n.color;svg.appendChild(n.edge)}
+  if(n.parent){n.edge=document.createElementNS(NS,'path');n.edge.setAttribute('class','edge');n.edge.setAttribute('stroke',n.color);svg.appendChild(n.edge)}
 });
 
 function visible(n){for(let p=n.parent;p;p=p.parent)if(!p.open)return false;return true}
@@ -275,7 +268,7 @@ $('#bIn').onclick=()=>zoomAt(1.25,innerWidth/2,innerHeight/2);
 $('#bOut').onclick=()=>zoomAt(.8,innerWidth/2,innerHeight/2);
 $('#bExpand').onclick=()=>{nodes.forEach(n=>n.open=true);refresh();fit()};
 $('#bCollapse').onclick=()=>{nodes.forEach(n=>n.open=n.level===0);refresh();fit()};
-$('#bReset').onclick=()=>{layout();nodes.forEach(n=>n.open=n.level<2||!!n.__o);refresh();fit()};
+$('#bReset').onclick=()=>{layout();nodes.forEach(n=>n.open=n.open0);refresh();fit()};
 </script>
 </body>
 </html>
