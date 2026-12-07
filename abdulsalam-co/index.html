@@ -51,6 +51,8 @@ header>*{pointer-events:auto}
 .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 button{font:500 13px "Libre Franklin",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);
   border-radius:8px;padding:7px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+a.nav{font:600 13px "Libre Franklin",sans-serif;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:7px 14px;text-decoration:none;box-shadow:0 1px 3px rgba(20,33,61,.08);display:inline-flex;align-items:center}
+a.nav:hover{background:var(--gold);border-color:var(--gold)}
 button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 #panel{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));max-height:60vh;overflow:auto;z-index:100;
   background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));border-radius:12px;
@@ -74,6 +76,7 @@ button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 <header>
   <div class="brand">ABDUL SALAM &amp; CO<small>Group roadmap</small></div>
   <div class="btns">
+    <a class="nav" href="roadmap.html">10-Year Roadmap</a>
     <button id="bExpand">Expand all</button>
     <button id="bCollapse">Collapse</button>
     <button id="bReset">Reset layout</button>

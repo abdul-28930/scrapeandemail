@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdul Salam & Co — 10-Year Roadmap</title>
+<meta name="claude:search" content="A ten-year company roadmap for 2027 to 2036 drawn as a swimlane timeline. One row per venture with coloured bars showing when each starts and grows, split into the first five years and the next five. Scrolls sideways on small screens. Also called a Gantt chart or strategy timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--ink:#14213d;--mut:#5f6b7e;--gold:#b8892f;--line:#d9d3c7;--zeta:#1f5fbf;--hosp:#a87a1e;--food:#c8571f;--estate:#3f6f73;--edu:#1f8a5b;--med:#c0392b;--media:#7a3fa0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;padding:32px 24px 56px}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font:700 34px "Playfair Display",serif;margin:0}
+.sub{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600;margin:6px 0 4px}
+.lead{color:var(--mut);margin:0 0 24px;max-width:760px;line-height:1.55}
+.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 30px rgba(20,33,61,.08)}
+.chart{min-width:1180px}
+.row{display:grid;grid-template-columns:210px repeat(10,1fr);align-items:center;border-bottom:1px solid #eee8dc}
+.row:last-child{border-bottom:0}
+.lab{padding:14px 16px;font-weight:700;font-size:14px;line-height:1.3}
+.lab small{display:block;font-weight:500;color:var(--mut);font-size:11.5px;margin-top:2px}
+.row>.cell{height:100%;border-left:1px solid #f1ece1}
+.phase .p{padding:10px 14px;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.p1{grid-column:2/7;background:var(--ink)}
+.p2{grid-column:7/12;background:var(--gold)}
+.yr{background:#faf8f3}
+.yr .c{padding:8px 4px;text-align:center;font-size:12px;color:var(--mut);border-left:1px solid #f1ece1}
+.yr .c b{display:block;color:var(--ink);font-size:14px}
+.bar{position:relative;z-index:1;margin:8px 3px;padding:8px 10px;border-radius:9px;color:#fff;font-size:12px;font-weight:600;line-height:1.3;align-self:center;min-height:46px;display:flex;align-items:center}
+.bar.light{background:#fff!important;color:var(--ink);border:1.5px dashed currentColor}
+.row.gap{min-height:62px}
+.fill{grid-row:1;grid-column:2/12;display:grid;grid-template-columns:repeat(10,1fr);pointer-events:none;height:100%}
+.fill i{border-left:1px solid #f1ece1}
+.lab{grid-row:1;grid-column:1}
+.bar{grid-row:1}
+.marks{background:#fbf8f1}
+.mk{margin:8px 3px;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:600;color:#fff;min-height:42px;display:flex;align-items:center}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:18px 2px 0;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:24px}
+.note{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 18px}
+.note h3{margin:0 0 6px;font:700 17px "Playfair Display",serif}
+.note p{margin:0;color:#38445a;font-size:14px;line-height:1.55}
+.back{display:inline-block;margin-bottom:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px}
+.back:hover{background:var(--ink);color:#fff}
+.hint{display:none;color:var(--mut);font-size:12px;margin:0 0 8px}
+@media(max-width:900px){.hint{display:block}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Group map</a>
+<div class="sub">Abdul Salam &amp; Co</div>
+<h1>10-Year Roadmap · 2027 to 2036</h1>
+<p class="lead">First five years are Zeta-led: Zeta Labs and Zeta Marketing Consultancy run from now, Kagune launches in 2028, and Zeta Suites joins at the start of Year 5. Al Taj, Al Ismail, Al Nuha and Medical follow in the second five years. This is a draft plan, so the dates can move.</p>
+<p class="hint">Swipe sideways to see all ten years.</p>
+
+<div class="scroller"><div class="chart" id="chart"></div></div>
+
+<div class="legend">
+<span><i style="background:var(--zeta)"></i>Zeta Labs / ZMC</span>
+<span><i style="background:var(--hosp)"></i>Zeta Suites</span>
+<span><i style="background:var(--food)"></i>Al Taj Kitchens</span>
+<span><i style="background:var(--estate)"></i>Al Ismail Ventures</span>
+<span><i style="background:var(--edu)"></i>Al Nuha Foundation</span>
+<span><i style="background:var(--med)"></i>Medical</span>
+<span><i style="background:var(--media)"></i>Kagune</span>
+</div>
+
+<div class="notes">
+<div class="note"><h3>Years 1 to 5: Zeta + Kagune</h3><p>Zeta Labs and ZMC are the main focus from 2027. Kagune launches in 2028 as the media arm. Zeta Suites starts at the beginning of 2031, once the platform and revenue-management results are proven.</p></div>
+<div class="note"><h3>India first, then abroad</h3><p>2027 and 2028 are India only. First overseas pilots in 2029, then international markets grow slowly from 2030.</p></div>
+<div class="note"><h3>Years 6 to 10: the rest of the group</h3><p>Al Taj in 2032, Al Ismail in 2033, Al Nuha in 2034, Medical from 2035 with the first hospital opening in 2036.</p></div>
+<div class="note"><h3>Still to decide</h3><p>A second-country hospital would land after 2036 unless Medical starts earlier. Dates after 2031 are still a draft.</p></div>
+</div>
+</div>
+
+<script>
+const YEARS=[2027,2028,2029,2030,2031,2032,2033,2034,2035,2036];
+const rows=[
+ {t:'Markets',s:'Where we sell',kind:'marks',bars:[
+   [1,3,'#1f5fbf','India only'],[3,4,'#2f7ad9','India + first overseas pilots'],[4,11,'#5b95e0','India + international, growing slowly']]},
+ {t:'Zeta Labs',s:'11 products, live today',c:'#1f5fbf',bars:[
+   [1,3,null,'India: first customers beyond Al Noor Group, then more states and multi-branch groups'],
+   [3,5,null,'Overseas pilots, then a few international markets'],
+   [5,11,null,'Grow in India and abroad, new products, Zeta AI']]},
+ {t:'Zeta Marketing Consultancy',s:'Revenue management for hospitality',c:'#2f7ad9',bars:[
+   [1,3,null,'Indian hospitality clients, Al Noor properties as case studies'],
+   [3,5,null,'Remote revenue management for overseas properties'],
+   [5,11,null,'International hotel and apartment clients']]},
+ {t:'Kagune',s:'Media & entertainment · starts 2028',c:'#7a3fa0',bars:[
+   [2,3,null,'Launch: News, Food, Sports'],[3,5,null,'Add Tech, Entertainment, Gaming + more platforms'],[5,11,null,'Full lineup incl. Travel, Lifestyle, Business']]},
+ {t:'Zeta Suites',s:'Hotels & serviced apartments · with Al Noor Group',c:'#a87a1e',bars:[
+   [5,6,null,'Starts: first hotels + apartments'],[6,11,null,'Grow the property portfolio']]},
+ {t:'Al Taj Kitchens',s:'Swirl · Crust · Qahwa · Majlis',c:'#c8571f',bars:[
+   [6,7,null,'Qahwa café pilot'],[7,8,null,'Crust + Swirl'],[8,9,null,'Majlis'],[9,11,null,'Grow outlets, central kitchen']]},
+ {t:'Al Ismail Ventures',s:'Real estate · Logistics · Energy · Investments',c:'#3f6f73',bars:[
+   [7,8,null,'Logistics + first real estate'],[8,11,null,'Energy & Utilities, Investments & Holdings']]},
+ {t:'Al Nuha Foundation',s:'Schools, universities, institutions',c:'#1f8a5b',bars:[
+   [8,9,null,'First school'],[9,11,null,'More schools, university planned']]},
+ {t:'Medical',s:'Brand name to be decided',c:'#c0392b',bars:[
+   [9,10,null,'Choose name, plan & build'],[10,11,null,'First hospital opens']]}
+];
+const el=document.getElementById('chart');
+let h='<div class="row phase"><div></div><div class="p p1">First 5 years · Zeta + Kagune</div><div class="p p2">Next 5 years · the rest of the group</div></div>';
+h+='<div class="row yr"><div></div>'+YEARS.map((y,i)=>'<div class="c"><b>'+y+'</b>Year '+(i+1)+'</div>').join('')+'</div>';
+rows.forEach(r=>{
+  h+='<div class="row'+(r.kind==='marks'?' marks':'')+'" style="min-height:70px"><div class="lab">'+r.t+'<small>'+r.s+'</small></div>'
+   +'<div class="fill" style="grid-column:2/12">'+'<i></i>'.repeat(10)+'</div>'
+   +r.bars.map(b=>{
+      const col=b[2]&&b[2]!=='light'?b[2]:r.c;
+      const light=b[2]==='light';
+      return '<div class="bar'+(light?' light':'')+'" style="grid-column:'+(b[0]+1)+'/'+(b[1]+1)+';background:'+col+';'+(light?'color:'+col+';':'')+'">'+b[3]+'</div>';
+   }).join('')+'</div>';
+});
+el.innerHTML=h;
+</script>
+</body>
+</html>
