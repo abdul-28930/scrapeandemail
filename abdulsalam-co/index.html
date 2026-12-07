@@ -5,57 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Abdul Salam & Co — Roadmap</title>
 <meta name="claude:search" content="Interactive, draggable mindmap of the Abdul Salam & Co group roadmap. Pan, zoom, drag nodes and tap a node to expand its subsidiaries and read details. Dark, gold-accented corporate site; also a company structure or org map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@600;800&family=Cinzel:wght@600;800&family=Bungee&family=Share+Tech+Mono&family=Rubik+Glitch&family=Exo+2:wght@600;800&family=Michroma&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07090d;--ink:#eef0f4;--mut:#8b93a3;--gold:#d9b46a;--line:rgba(255,255,255,.14)}
+:root{--bg:#05060d;--ink:#e8f6ff;--mut:#7f8fb0;--gold:#fcee0a;--cy:#00f0ff;--mg:#ff2bd6;--line:rgba(0,240,255,.22)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Rajdhani,system-ui,sans-serif}
 #stage{position:fixed;inset:0;touch-action:none;cursor:grab;
-  background:radial-gradient(1200px 800px at 50% 45%,#121826 0%,#07090d 70%)}
+  background:radial-gradient(1100px 760px at 50% 45%,#12102a 0%,#05060d 72%)}
 #stage.pan{cursor:grabbing}
-#stage::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+#stage::before{content:"";position:absolute;inset:-60px;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.07) 1px,transparent 1px);
+  background-size:56px 56px;animation:grid 9s linear infinite}
+@keyframes grid{to{transform:translate(56px,56px)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;animation:flick 6s steps(1) infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.7}95%{opacity:1}97%{opacity:.8}}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.edge{fill:none;stroke-width:2;opacity:.55;transition:opacity .3s}
+.edge{fill:none;stroke-width:2;opacity:.8;stroke-dasharray:7 9;animation:flow 1.1s linear infinite;
+  filter:drop-shadow(0 0 4px currentColor);transition:opacity .3s}
+@keyframes flow{to{stroke-dashoffset:-32}}
 .edge.hide{opacity:0}
 .node{position:absolute;transform:translate(-50%,-50%);cursor:pointer;user-select:none;-webkit-user-select:none;
-  white-space:nowrap;text-align:center;transition:opacity .3s,filter .2s;touch-action:none}
+  white-space:nowrap;text-align:center;transition:opacity .35s;touch-action:none}
 .node.hide{opacity:0;pointer-events:none}
-.node .pill{display:flex;align-items:center;gap:8px;border-radius:999px;border:1.5px solid var(--c);
-  background:color-mix(in srgb,var(--c) 14%,#0b0f17);padding:8px 16px;font-size:14px;font-weight:600;
-  box-shadow:0 0 0 0 var(--c);transition:box-shadow .25s,background .25s}
-.node:hover .pill,.node.sel .pill{box-shadow:0 0 24px -4px var(--c);background:color-mix(in srgb,var(--c) 26%,#0b0f17)}
-.node.dragging{cursor:grabbing;z-index:50}
-.node.l1 .pill{font-size:17px;padding:11px 22px;background:color-mix(in srgb,var(--c) 22%,#0b0f17)}
-.node .sub{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:1px}
-.node .badge{font-size:11px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 6px;line-height:16px}
-.node.l3 .pill{font-size:12.5px;padding:6px 12px;font-weight:500}
+.node .pill{display:flex;align-items:center;gap:8px;border-radius:3px;border:1.5px solid var(--c);color:#fff;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#070812),#070812);padding:8px 16px;font-size:14px;font-weight:600;
+  text-shadow:0 0 8px var(--c);box-shadow:0 0 14px -2px var(--c),inset 0 0 12px -6px var(--c);
+  animation:float var(--d,7s) ease-in-out var(--dl,0s) infinite;transition:box-shadow .25s}
+@keyframes float{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--fx,4px),var(--fy,-7px))}
+  50%{transform:translate(0,calc(var(--fy,-7px)*-.8))}75%{transform:translate(calc(var(--fx,4px)*-1),calc(var(--fy,-7px)*.4))}}
+.node:hover .pill,.node.sel .pill{box-shadow:0 0 30px 2px var(--c),inset 0 0 16px -4px var(--c)}
+.node.dragging{cursor:grabbing;z-index:50}.node.dragging .pill{animation-play-state:paused}
+.node.l1 .pill{font-size:18px;padding:11px 22px;letter-spacing:.04em}
+.node .sub{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:2px;font-family:Rajdhani,sans-serif;text-shadow:none;letter-spacing:.06em}
+.node .badge{font-size:11px;font-weight:700;color:#000;background:var(--c);border-radius:2px;padding:0 6px;line-height:16px;text-shadow:none}
+.node.l3 .pill{font-size:12.5px;padding:6px 12px}
 .node.root{z-index:10}
-.node.root .pill{flex-direction:column;gap:0;padding:20px 34px;font-size:24px;letter-spacing:.02em;border-width:2px;
-  background:linear-gradient(160deg,#241c0c,#0b0f17);box-shadow:0 0 60px -10px var(--c)}
-.node.root .sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.node.root .pill{flex-direction:column;gap:0;padding:20px 36px;font-size:26px;letter-spacing:.06em;border-width:2px;
+  background:linear-gradient(160deg,#241f02,#070812);box-shadow:0 0 50px -8px var(--c),inset 0 0 24px -10px var(--c);
+  animation:float 8s ease-in-out infinite,glitch 5s steps(1) infinite}
+@keyframes glitch{0%,90%,100%{text-shadow:0 0 10px var(--c)}91%{text-shadow:3px 0 var(--mg),-3px 0 var(--cy)}93%{text-shadow:-3px 1px var(--mg),3px -1px var(--cy)}95%{text-shadow:0 0 10px var(--c)}}
+.node.root .sub{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cy)}
 .node.tbd .pill{border-style:dashed}
+.logo{display:block;height:40px;mix-blend-mode:screen;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
+.node.logoOnly .logo{height:54px}
+.lt{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:14px 20px;pointer-events:none;z-index:100}
 header>*{pointer-events:auto}
-.brand{font-weight:700;letter-spacing:.04em}
-.brand small{display:block;font-weight:500;font-size:11px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.brand{font:400 18px Audiowide,sans-serif;letter-spacing:.08em;text-shadow:0 0 10px var(--cy)}
+.brand small{display:block;font:500 11px Rajdhani,sans-serif;color:var(--cy);letter-spacing:.3em;text-transform:uppercase;text-shadow:none}
 .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-button{font:inherit;font-size:13px;color:var(--ink);background:rgba(20,26,38,.85);border:1px solid var(--line);
-  border-radius:10px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(8px)}
-button:hover{border-color:var(--gold);color:var(--gold)}
+button{font:600 13px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cy);background:rgba(5,8,20,.8);
+  border:1px solid var(--cy);border-radius:2px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 0 10px -4px var(--cy)}
+button:hover{color:#000;background:var(--cy)}
 #panel{position:fixed;right:18px;bottom:18px;width:min(360px,calc(100vw - 36px));z-index:100;
-  background:rgba(14,19,29,.92);border:1px solid var(--line);border-top:3px solid var(--c,var(--gold));border-radius:16px;
-  padding:18px 20px;backdrop-filter:blur(12px);transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
+  background:rgba(6,8,20,.92);border:1px solid var(--c,var(--cy));border-left:4px solid var(--c,var(--cy));border-radius:2px;
+  box-shadow:0 0 26px -6px var(--c,var(--cy));padding:18px 20px;backdrop-filter:blur(12px);
+  transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
 #panel.on{transform:none;opacity:1;pointer-events:auto}
-#panel h2{margin:0 0 2px;font-size:20px}
-#panel .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--gold));font-weight:700}
-#panel p{margin:10px 0 0;color:#c4cad6;font-size:14px;line-height:1.5}
+#panel h2{margin:0 0 2px;font-size:22px;text-shadow:0 0 10px var(--c)}
+#panel .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--cy));font-weight:700}
+#panel p{margin:10px 0 0;color:#c4d4ea;font-size:15px;line-height:1.45}
 #panel .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#panel .chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
-#panel .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;padding:4px 8px}
-.hint{position:fixed;left:20px;bottom:18px;font-size:12px;color:var(--mut);z-index:90;max-width:340px;line-height:1.5}
+#panel .chips span{font-size:12px;border:1px solid var(--line);border-radius:2px;padding:3px 10px;color:var(--mut)}
+#panel .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;padding:4px 8px;box-shadow:none}
+.hint{position:fixed;left:20px;bottom:18px;font-size:13px;color:var(--mut);z-index:90;max-width:340px;line-height:1.5}
 @media(max-width:640px){.hint{display:none}header{padding:10px 12px}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){.node .pill,.edge,#stage::before,body::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -81,35 +100,36 @@ button:hover{border-color:var(--gold);color:var(--gold)}
 /* ============ EDIT YOUR COMPANY HERE ============
    status: live | planned | tbd   ·  open: start expanded
    Rename the "Product" placeholders with the real Zeta Labs products. */
-const COLORS={software:'#4da3ff',food:'#ff9f43',edu:'#3ecf8e',media:'#d96bff',med:'#ff5d73',estate:'#e5c158',hosp:'#2ec4d6'};
+const COLORS={software:'#00f0ff',food:'#ff7a1a',edu:'#00ff9d',media:'#ff2bd6',med:'#ff3860',estate:'#b6ff3b',hosp:'#ffb800'};
+const FONTS={root:'Audiowide',software:'Orbitron',hosp:'Cinzel',food:'Bungee',edu:'"Share Tech Mono"',media:'"Rubik Glitch"',med:'"Exo 2"',estate:'Michroma'};
 const products=Array.from({length:11},(_,i)=>({n:'Product '+String(i+1).padStart(2,'0'),s:'live',d:'Replace with the real product name and a one-line description.'}));
 const DATA={
   n:'Abdul Salam & Co',sub:'Parent company',d:'The parent company: software, food, education, media, healthcare and real estate under one roof.',open:true,
   c:[
-  {n:'Software',col:COLORS.software,s:'live',d:'Technology arm of the group.',open:true,c:[
-    {n:'Zeta Labs',sub:'with Al Noor Groups',s:'live',d:'Software company built in partnership with Al Noor Groups. 11 products so far, with more on the way.',badge:'11',c:[
+  {n:'Software',col:COLORS.software,font:FONTS.software,s:'live',d:'Technology arm of the group.',open:true,c:[
+    {n:'Zeta Labs',logo:'assets/zeta.png',tag:'Labs',sub:'with Al Noor Groups',s:'live',d:'Software company built in partnership with Al Noor Groups. 11 products so far, with more on the way.',badge:'11',c:[
       ...products,
       {n:'More to come',s:'planned',d:'New products are in the pipeline.'}]},
-    {n:'Al Noor Groups',sub:'Partner',s:'live',d:'Strategic partner of Zeta Labs.'}]},
-  {n:'Hospitality',col:COLORS.hosp,s:'planned',d:'Hospitality industry arm, built with Al Noor Groups.',open:true,c:[
-    {n:'Zeta Suites',sub:'with Al Noor Groups',s:'planned',d:'Hotels and serviced apartments, in partnership with Al Noor Groups.',c:[
+    {n:'Al Noor Groups',logo:'assets/al-noor.png',logoOnly:true,sub:'Partner',s:'live',d:'Strategic partner of Zeta Labs.'}]},
+  {n:'Hospitality',col:COLORS.hosp,font:FONTS.hosp,s:'planned',d:'Hospitality industry arm, built with Al Noor Groups.',open:true,c:[
+    {n:'Zeta Suites',logo:'assets/zeta.png',tag:'Suites',sub:'with Al Noor Groups',s:'planned',d:'Hotels and serviced apartments, in partnership with Al Noor Groups.',c:[
       {n:'Hotels',s:'planned',d:'Hotel properties.'},
       {n:'Serviced Apartments',s:'planned',d:'Serviced apartment properties.'}]},
-    {n:'Zeta Marketing Consultancy',sub:'with Al Noor Groups',s:'planned',d:'Consultancy for the hospitality industry, in partnership with Al Noor Groups.',c:[
+    {n:'Zeta Marketing Consultancy',logo:'assets/zeta.png',tag:'Marketing',sub:'with Al Noor Groups',s:'planned',d:'Consultancy for the hospitality industry, in partnership with Al Noor Groups.',c:[
       {n:'Revenue Management',s:'planned',d:'Revenue management for the hospitality industry.'}]}]},
-  {n:'Food',col:COLORS.food,s:'planned',d:'Food and hospitality business.',open:true,c:[
+  {n:'Food',col:COLORS.food,font:FONTS.food,s:'planned',d:'Food and hospitality business.',open:true,c:[
     {n:'Al Taj',sub:'Food parent company',s:'planned',d:'Parent brand for every food outlet in the group.',c:[
       {n:'Ice Cream',s:'planned',d:'Ice cream outlets.'},
       {n:'Bakery',s:'planned',d:'Bakery outlets.'},
       {n:'Café',s:'planned',d:'Café outlets.'},
       {n:'Restaurants',s:'planned',d:'Restaurant outlets.'}]}]},
-  {n:'Education',col:COLORS.edu,s:'planned',d:'Schools, universities and other institutions, mainly Islamic with general education too.',open:true,c:[
+  {n:'Education',col:COLORS.edu,font:FONTS.edu,s:'planned',d:'Schools, universities and other institutions, mainly Islamic with general education too.',open:true,c:[
     {n:'Al Nuha',sub:'Education parent',s:'planned',d:'Parent brand for the education institutions.',c:[
       {n:'Islamic Schools',s:'planned',d:'Schools with an Islamic curriculum.'},
       {n:'General Schools',s:'planned',d:'Schools with a general curriculum.'},
       {n:'Universities',s:'planned',d:'Higher education.'},
       {n:'Other Institutions',s:'planned',d:'Colleges, institutes and training centres.'}]}]},
-  {n:'Media & Entertainment',col:COLORS.media,s:'planned',d:'Digital media network.',open:true,c:[
+  {n:'Media & Entertainment',col:COLORS.media,font:FONTS.media,s:'planned',d:'Digital media network.',open:true,c:[
     {n:'Kagune',sub:'Media parent',s:'planned',d:'Parent brand for all media channels.',c:[
       {n:'Kagune News',s:'planned',d:'News channel.'},
       {n:'Kagune Food',s:'planned',d:'Food content channel.'},
@@ -120,11 +140,11 @@ const DATA={
       {n:'Facebook',s:'planned',d:'Platform.'},
       {n:'X / Twitter',s:'planned',d:'Platform.'},
       {n:'Discord',s:'planned',d:'Community platform.'}]}]},
-  {n:'Medical',col:COLORS.med,s:'tbd',d:'Healthcare division. Brand name still to be decided.',open:true,c:[
+  {n:'Medical',col:COLORS.med,font:FONTS.med,s:'tbd',d:'Healthcare division. Brand name still to be decided.',open:true,c:[
     {n:'Name to be decided',s:'tbd',d:'Parent brand for the hospital network.',c:[
       {n:'Multispeciality Hospitals',s:'planned',d:'Full-service hospitals across specialities.'},
       {n:'Multinational Network',s:'planned',d:'Hospitals in multiple countries.'}]}]},
-  {n:'Real Estate, Logistics & More',col:COLORS.estate,s:'planned',d:'Property, logistics and miscellaneous ventures.',open:true,c:[
+  {n:'Real Estate, Logistics & More',col:COLORS.estate,font:FONTS.estate,s:'planned',d:'Property, logistics and miscellaneous ventures.',open:true,c:[
     {n:'Al Ismail Group',sub:'Parent brand',s:'planned',d:'Working name for the real estate, logistics and miscellaneous arm.',c:[
       {n:'Real Estate',s:'planned',d:'Property development and holdings.'},
       {n:'Logistics',s:'planned',d:'Transport and supply chain.'},
@@ -133,11 +153,12 @@ const DATA={
 /* ================================================ */
 
 const $=s=>document.querySelector(s), stage=$('#stage'), world=$('#world'), svg=$('#edges'), panel=$('#panel');
-const NS='http://www.w3.org/2000/svg', GOLD='#d9b46a';
+const NS='http://www.w3.org/2000/svg', GOLD='#fcee0a';
 const nodes=[];
 function build(d,parent,level,color){
   const o={...d,parent,level,kids:[],x:0,y:0,open:!!d.open};
   o.color=level===0?GOLD:level===1?d.col:color;
+  o.font=level===0?FONTS.root:level===1?d.font:parent.font;
   nodes.push(o);
   (Array.isArray(d.c)?d.c:[]).forEach(k=>o.kids.push(build(k,o,level+1,o.color)));
   return o;
@@ -164,11 +185,18 @@ nodes.forEach(n=>{
   const e=document.createElement('div');
   e.className='node l'+Math.min(n.level,3)+(n.level===0?' root':'')+(n.s==='tbd'?' tbd':'');
   e.style.setProperty('--c',n.color);
-  const hasK=n.kids.length;
-  e.innerHTML='<div class="pill"><span>'+n.n.replace(/&/g,'&amp;')+(n.sub?'<span class="sub">'+n.sub+'</span>':'')+'</span>'+(n.badge?'<span class="badge">'+n.badge+'</span>':'')+'</div>';
-  if(n.level===0){e.querySelector('.pill').innerHTML='<span>'+n.n.replace(/&/g,'&amp;')+'</span><span class="sub">'+n.sub+'</span>'}
+  const esc=t=>t.replace(/&/g,'&amp;');
+  let label;
+  if(n.logo)label='<img class="logo" src="'+n.logo+'" alt="'+esc(n.n)+'" draggable="false">'+(n.logoOnly?'':'<span class="lt">'+esc(n.tag)+'</span>');
+  else label='<span>'+esc(n.n)+'</span>';
+  const inner=n.logo?'<span style="display:flex;align-items:center;gap:10px">'+label+'</span>':label;
+  e.innerHTML='<div class="pill">'+(n.level===0?'<span>'+esc(n.n)+'</span><span class="sub">'+n.sub+'</span>':'<span>'+inner+(n.sub?'<span class="sub">'+esc(n.sub)+'</span>':'')+'</span>')+(n.badge?'<span class="badge">'+n.badge+'</span>':'')+'</div>';
+  if(n.logoOnly)e.classList.add('logoOnly');
+  const pl=e.firstChild;pl.style.fontFamily=n.font+',sans-serif';
+  pl.style.setProperty('--d',(5+Math.random()*5).toFixed(2)+'s');pl.style.setProperty('--dl',(-Math.random()*8).toFixed(2)+'s');
+  pl.style.setProperty('--fx',(Math.random()*8-4).toFixed(1)+'px');pl.style.setProperty('--fy',(-(4+Math.random()*6)).toFixed(1)+'px');
   n.el=e;world.appendChild(e);
-  if(n.parent){n.edge=document.createElementNS(NS,'path');n.edge.setAttribute('class','edge');n.edge.setAttribute('stroke',n.color);svg.appendChild(n.edge)}
+  if(n.parent){n.edge=document.createElementNS(NS,'path');n.edge.setAttribute('class','edge');n.edge.setAttribute('stroke',n.color);n.edge.style.color=n.color;svg.appendChild(n.edge)}
 });
 
 function visible(n){for(let p=n.parent;p;p=p.parent)if(!p.open)return false;return true}
