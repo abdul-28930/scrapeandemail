@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .node.root .sub{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e3c27a}
 .node.tbd .pill{border-style:dashed}
 .node.hasLogo .pill{background:#0b1220;color:#fff;border-color:#0b1220;border-left-color:var(--c)}
-.node.hasLogo .sub{color:#aeb9cc}
+.node.hasLogo .sub{color:#e6edf8;font:700 13.5px Montserrat,sans-serif;letter-spacing:.02em;margin-top:5px}
 .logo{display:block;height:36px;mix-blend-mode:screen}
 .lt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
 header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -101,8 +101,7 @@ const DATA={
   {n:'Software',col:COLORS.software,font:FONTS.software,s:'live',open:true,d:'Software division. Zeta Labs, in partnership with Al Noor Group.',c:[
     {n:'Zeta Labs',logo:'assets/zeta.png',tag:'Labs',sub:'in partnership with Al Noor Group',s:'live',badge:'11',open:false,d:'Software company in partnership with Al Noor Group. 11 products so far, with more to come. Tap to show the products.',c:[
       ...products,
-      {n:'More to come',s:'planned',d:'More products are on the way.'}]},
-    {n:'Al Noor Group',sub:'Partner',s:'live',open:true,d:'Partner of Zeta Labs, Zeta Suites and Zeta Marketing Consultancy.'}]},
+      {n:'More to come',s:'planned',d:'More products are on the way.'}]}]},
   {n:'Hospitality',col:COLORS.hosp,font:FONTS.hosp,s:'planned',open:true,d:'Hospitality industry division, in partnership with Al Noor Group.',c:[
     {n:'Zeta Suites',logo:'assets/zeta.png',tag:'Suites',sub:'in partnership with Al Noor Group',s:'planned',open:true,d:'Hotels and serviced apartments, in partnership with Al Noor Group.',c:[
       {n:'Hotels',s:'planned',d:'Hotels.'},
