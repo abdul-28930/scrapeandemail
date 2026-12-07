@@ -46,6 +46,13 @@ h1{font:700 34px "Playfair Display",serif;margin:0}
 .note p{margin:0;color:#38445a;font-size:14px;line-height:1.55}
 .back{display:inline-block;margin-bottom:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px}
 .back:hover{background:var(--ink);color:#fff}
+.cards{display:none}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0;font:700 17px "Playfair Display",serif}.card .s{color:var(--mut);font-size:12.5px;margin:2px 0 10px}
+.card ul{list-style:none;margin:0;padding:0}.card li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #eee8dc;font-size:14px;line-height:1.4}
+.card li b{flex:0 0 92px;color:var(--c);font-size:13px}
+.phasebar{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;border-radius:8px;padding:8px 12px;margin:18px 0 10px}
+@media(max-width:760px){body{padding:20px 14px 40px}.scroller,.legend,.hint{display:none!important}.cards{display:block}}
 .hint{display:none;color:var(--mut);font-size:12px;margin:0 0 8px}
 @media(max-width:900px){.hint{display:block}h1{font-size:26px}}
 </style>
@@ -58,6 +65,7 @@ h1{font:700 34px "Playfair Display",serif;margin:0}
 <p class="lead">First five years are Zeta-led: Zeta Labs and Zeta Marketing Consultancy run from now, Kagune launches in 2028, and Zeta Suites joins at the start of Year 5. Al Taj, Al Ismail, Al Nuha and Medical follow in the second five years. This is a draft plan, so the dates can move.</p>
 <p class="hint">Swipe sideways to see all ten years.</p>
 
+<div class="cards" id="cards"></div>
 <div class="scroller"><div class="chart" id="chart"></div></div>
 
 <div class="legend">
@@ -117,6 +125,15 @@ rows.forEach(r=>{
    }).join('')+'</div>';
 });
 el.innerHTML=h;
+const yr=b=>{const a=YEARS[b[0]-1],z=YEARS[b[1]-2];return a===z?''+a:a+'–'+z};
+let ch='',last=0;
+rows.forEach(r=>{
+  const start=r.bars[0][0];
+  if(!last&&r.kind!=='marks'){ch+='<div class="phasebar" style="background:#14213d">First 5 years · Zeta + Kagune</div>';last=1}
+  if(last===1&&start>=6){ch+='<div class="phasebar" style="background:#b8892f">Next 5 years · the rest of the group</div>';last=2}
+  ch+='<div class="card" style="--c:'+(r.c||'#1f5fbf')+'"><h3>'+r.t+'</h3><div class="s">'+r.s+'</div><ul>'+r.bars.map(b=>'<li><b>'+yr(b)+'</b><span>'+b[3]+'</span></li>').join('')+'</ul></div>';
+});
+document.getElementById('cards').innerHTML=ch;
 </script>
 </body>
 </html>

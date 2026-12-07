@@ -51,7 +51,7 @@ header>*{pointer-events:auto}
 .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 button{font:500 13px "Libre Franklin",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);
   border-radius:8px;padding:7px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(20,33,61,.08)}
-a.nav{font:600 13px "Libre Franklin",sans-serif;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:7px 14px;text-decoration:none;box-shadow:0 1px 3px rgba(20,33,61,.08);display:inline-flex;align-items:center}
+a.nav{margin-left:auto;font:600 13px "Libre Franklin",sans-serif;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:7px 14px;text-decoration:none;box-shadow:0 1px 3px rgba(20,33,61,.08);display:inline-flex;align-items:center}
 a.nav:hover{background:var(--gold);border-color:var(--gold)}
 button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 #panel{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));max-height:60vh;overflow:auto;z-index:100;
@@ -66,7 +66,17 @@ button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 #panel .x{position:absolute;right:8px;top:6px;border:0;background:none;box-shadow:none;font-size:20px;padding:4px 8px;color:var(--mut)}
 #panel .x:hover{background:none;color:var(--ink)}
 .hint{position:fixed;left:22px;bottom:18px;font-size:12.5px;color:var(--mut);z-index:90;max-width:340px;line-height:1.5}
-@media(max-width:640px){.hint{display:none}header{padding:10px 12px}.brand small{display:none}}
+@media(max-width:760px){
+ header{padding:10px 12px}.brand{font-size:16px}.brand small{display:none}.hint{display:none}
+ a.nav{padding:8px 12px;font-size:12px}
+ .btns{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(245,242,236,.96);border-top:1px solid var(--line);z-index:110}
+ .btns button{white-space:nowrap;padding:9px 13px;flex:0 0 auto}
+ #bIn,#bOut{display:none}
+ #panel{left:10px;right:10px;width:auto;bottom:70px;max-height:40vh;padding:14px 16px}
+ #panel h2{font-size:19px}
+ .node .pill{font-size:15px}.node.l3 .pill{font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){.node .pill{animation:none!important}}
 </style>
 </head>
@@ -75,8 +85,8 @@ button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 
 <header>
   <div class="brand">ABDUL SALAM &amp; CO<small>Group roadmap</small></div>
+  <a class="nav" href="roadmap.html">10-Year Roadmap</a>
   <div class="btns">
-    <a class="nav" href="roadmap.html">10-Year Roadmap</a>
     <button id="bExpand">Expand all</button>
     <button id="bCollapse">Collapse</button>
     <button id="bReset">Reset layout</button>
@@ -210,6 +220,8 @@ function paint(n){
 }
 function refresh(){nodes.forEach(n=>{const v=visible(n);n.el.classList.toggle('hide',!v);if(n.edge)n.edge.classList.toggle('hide',!v);
   const b=n.el.querySelector('.sub');paint(n)})}
+const MOB=matchMedia('(max-width:760px)').matches;
+if(MOB)nodes.forEach(n=>{n.open=n.open0=n.level===0});
 refresh();
 
 /* camera */
@@ -218,11 +230,11 @@ const applyCam=()=>world.style.transform='translate('+cam.x+'px,'+cam.y+'px) sca
 function fit(){
   const vis=nodes.filter(visible);let a=1e9,b=1e9,c=-1e9,d=-1e9;
   vis.forEach(n=>{a=Math.min(a,n.x-90);b=Math.min(b,n.y-40);c=Math.max(c,n.x+90);d=Math.max(d,n.y+40)});
-  const W=innerWidth,H=innerHeight,k=Math.min(1.2,Math.min((W-60)/(c-a),(H-140)/(d-b)));
-  cam.k=k;cam.x=W/2-(a+c)/2*k;cam.y=H/2+20-(b+d)/2*k;applyCam();
+  const W=innerWidth,H=innerHeight,k=Math.min(1.2,Math.min((W-60)/(c-a),(H-(MOB?190:140))/(d-b)));
+  cam.k=Math.min(k,MOB?1.1:1.2);cam.x=W/2-(a+c)/2*cam.k;cam.y=(MOB?(56+H-130)/2:H/2+20)-(b+d)/2*cam.k;applyCam();
 }
 function zoomAt(f,px,py){const nk=Math.max(.2,Math.min(2.5,cam.k*f));f=nk/cam.k;cam.x=px-(px-cam.x)*f;cam.y=py-(py-cam.y)*f;cam.k=nk;applyCam()}
-fit();addEventListener('resize',fit);
+fit();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit()}});
 stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 
 /* pointers: drag nodes, pan background, pinch */
@@ -258,7 +270,15 @@ let sel=null;
 function tap(n){
   if(n.kids.length&&n.level>0)n.open=!n.open;
   if(n.level===0)n.open=true;
-  refresh();show(n);
+  refresh();show(n);focus(n);
+}
+function focus(n){
+  if(!MOB||n.level===0)return;
+  const set=[n,...n.kids.filter(visible)];let a=1e9,b=1e9,c=-1e9,d=-1e9;
+  set.forEach(m=>{a=Math.min(a,m.x-100);b=Math.min(b,m.y-45);c=Math.max(c,m.x+100);d=Math.max(d,m.y+45)});
+  const W=innerWidth,top=64,bot=innerHeight*.5,k=Math.max(.4,Math.min(1,(W-24)/(c-a),(bot-top)/(d-b)));
+  cam.k=k;cam.x=W/2-(a+c)/2*k;cam.y=(top+bot)/2-(b+d)/2*k;
+  world.style.transition='transform .45s ease';applyCam();setTimeout(()=>world.style.transition='',500);
 }
 function show(n){
   if(sel)sel.el.classList.remove('sel');sel=n;n.el.classList.add('sel');
