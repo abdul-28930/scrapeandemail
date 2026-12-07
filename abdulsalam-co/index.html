@@ -6,7 +6,7 @@
 <title>Abdul Salam & Co — Roadmap</title>
 <meta name="claude:search" content="Interactive, draggable mindmap of the Abdul Salam & Co group roadmap. Pan, zoom, drag nodes and tap a node to expand its subsidiaries and read details. Dark, gold-accented corporate site; also a company structure or org map.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@600;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@600;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Raleway:wght@700;800&family=Amiri:wght@700&family=DM+Serif+Display&family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f2ec;--ink:#14213d;--mut:#5f6b7e;--gold:#b8892f;--line:#d9d3c7}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .node.root .sub{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e3c27a}
 .node.tbd .pill{border-style:dashed}
 .node.hasLogo .pill{background:#0b1220;color:#fff;border-color:#0b1220;border-left-color:var(--c)}
-.node.hasLogo .sub{color:#e6edf8;font:700 13.5px Montserrat,sans-serif;letter-spacing:.02em;margin-top:5px}
+.node.hasLogo .sub{color:#f0d9a0;font:800 12px Raleway,sans-serif;letter-spacing:.17em;text-transform:uppercase;margin-top:6px}
 .logo{display:block;height:36px;mix-blend-mode:screen}
 .lt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
 header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -109,19 +109,19 @@ const DATA={
     {n:'Zeta Marketing Consultancy',logo:'assets/zeta.png',tag:'Marketing Consultancy',sub:'in partnership with Al Noor Group',s:'planned',open:true,d:'Revenue management for the hospitality industry, in partnership with Al Noor Group.',c:[
       {n:'Revenue Management',sub:'for the hospitality industry',s:'planned',d:'Revenue management for the hospitality industry.'}]}]},
   {n:'Food',col:COLORS.food,font:FONTS.food,s:'planned',open:true,d:'Food division, under the Al Taj Kitchens parent company.',c:[
-    {n:'Al Taj Kitchens',sub:'Main food parent company',s:'planned',open:true,d:'Main parent company for food (Al Taj Kitchens). Under it: ice cream, bakery, café and restaurant outlets.',c:[
+    {n:'Al Taj Kitchens',font:'"DM Serif Display"',sub:'Main food parent company',s:'planned',open:true,d:'Main parent company for food (Al Taj Kitchens). Under it: ice cream, bakery, café and restaurant outlets.',c:[
       {n:'Swirl',sub:'Ice cream outlets',s:'planned',d:'Ice cream outlets under Al Taj Kitchens.'},
       {n:'Crust',sub:'Bakery outlets',s:'planned',d:'Bakery outlets under Al Taj Kitchens.'},
       {n:'Qahwa',sub:'Café outlets',s:'planned',d:'Café outlets under Al Taj Kitchens.'},
       {n:'Majlis',sub:'Restaurant outlets',s:'planned',d:'Restaurant outlets under Al Taj Kitchens.'}]}]},
   {n:'Education',col:COLORS.edu,font:FONTS.edu,s:'planned',open:true,d:'Education division, under Al Nuha Foundation.',c:[
-    {n:'Al Nuha Foundation',sub:'Mainly Islamic, also general',s:'planned',open:true,d:'Schools, universities and other educational institutions, mainly Islamic and general too.',c:[
+    {n:'Al Nuha Foundation',font:'Amiri',sub:'Mainly Islamic, also general',s:'planned',open:true,d:'Schools, universities and other educational institutions, mainly Islamic and general too.',c:[
       {n:'Islamic Schools',s:'planned',d:'Schools with an Islamic focus.'},
       {n:'General Schools',s:'planned',d:'General education schools.'},
       {n:'Universities',s:'planned',d:'Universities.'},
       {n:'Other Educational Institutions',s:'planned',d:'Other educational institutions, Islamic and general.'}]}]},
   {n:'Media & Entertainment',col:COLORS.media,rad:640,font:FONTS.media,s:'planned',open:true,d:'Media and entertainment division, under Kagune.',c:[
-    {n:'Kagune',sub:'Media & entertainment',s:'planned',open:true,d:'Media brand with nine channels (News, Food, Sports, Tech, Entertainment, Gaming, Travel, Lifestyle, Business) across Instagram, YouTube, Facebook, Twitter and Discord.',c:[
+    {n:'Kagune',font:'"Bebas Neue"',sub:'Media & entertainment',s:'planned',open:true,d:'Media brand with nine channels (News, Food, Sports, Tech, Entertainment, Gaming, Travel, Lifestyle, Business) across Instagram, YouTube, Facebook, Twitter and Discord.',c:[
       {n:'Platforms',s:'planned',open:true,d:'Instagram, YouTube, Facebook, Twitter and Discord.',c:[
         {n:'Instagram',s:'planned',d:'Platform.'},
         {n:'YouTube',s:'planned',d:'Platform.'},
@@ -142,7 +142,7 @@ const DATA={
     {n:'Name to be decided',sub:'Hospital brand',s:'tbd',open:true,d:'Multispeciality and multinational hospitals. The brand name is still to be decided.',c:[
       {n:'Multispeciality & Multinational Hospitals',s:'planned',d:'A network of multispeciality, multinational hospitals.'}]}]},
   {n:'Real Estate, Logistics, Energy & Investments',col:COLORS.estate,font:FONTS.estate,s:'planned',open:true,d:'Real estate, logistics, energy and utilities, and investments and holdings, under Al Ismail Ventures.',c:[
-    {n:'Al Ismail Ventures',sub:'Real estate, logistics, energy & investments',s:'planned',open:true,d:'Parent brand for real estate, logistics, energy and utilities, and investments and holdings.',c:[
+    {n:'Al Ismail Ventures',font:'"Barlow Condensed"',sub:'Real estate, logistics, energy & investments',s:'planned',open:true,d:'Parent brand for real estate, logistics, energy and utilities, and investments and holdings.',c:[
       {n:'Real Estate',s:'planned',d:'Real estate.'},
       {n:'Logistics',s:'planned',d:'Logistics.'},
       {n:'Energy & Utilities',s:'planned',d:'Energy and utilities.'},
@@ -156,7 +156,7 @@ const nodes=[];
 function build(d,parent,level,color){
   const o={...d,parent,level,kids:[],x:0,y:0,open:!!d.open};o.open0=o.open;
   o.color=level===0?GOLD:level===1?d.col:color;
-  o.font=level===0?FONTS.root:level===1?d.font:parent.font;
+  o.font=level===0?FONTS.root:level===1?d.font:(d.font||parent.font);
   nodes.push(o);
   (Array.isArray(d.c)?d.c:[]).forEach(k=>o.kids.push(build(k,o,level+1,o.color)));
   return o;
@@ -191,6 +191,8 @@ nodes.forEach(n=>{
   e.innerHTML='<div class="pill">'+(n.level===0?'<span>'+esc(n.n)+'</span><span class="sub">'+n.sub+'</span>':'<span>'+inner+(n.sub?'<span class="sub">'+esc(n.sub)+'</span>':'')+'</span>')+(n.badge?'<span class="badge">'+n.badge+'</span>':'')+'</div>';
   if(n.logo)e.classList.add('hasLogo');
   const pl=e.firstChild;pl.style.fontFamily=n.font+',sans-serif';
+  if(/Bebas/.test(n.font)){pl.style.fontSize=(n.level>2?15.5:18)+'px';pl.style.letterSpacing='.06em'}
+  if(/Barlow/.test(n.font)){pl.style.fontSize=(n.level>2?14.5:16)+'px';pl.style.letterSpacing='.03em'}
   pl.style.setProperty('--d',(5+Math.random()*5).toFixed(2)+'s');pl.style.setProperty('--dl',(-Math.random()*8).toFixed(2)+'s');
   pl.style.setProperty('--fx',(Math.random()*6-3).toFixed(1)+'px');pl.style.setProperty('--fy',(-(3+Math.random()*4)).toFixed(1)+'px');
   n.el=e;world.appendChild(e);
