@@ -93,13 +93,13 @@ button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
    Rename the "Product" placeholders with the real Zeta Labs products. */
 const COLORS={software:'#1f5fbf',food:'#c8571f',edu:'#1f8a5b',media:'#7a3fa0',med:'#c0392b',estate:'#3f6f73',hosp:'#a87a1e'};
 const FONTS={root:'"Playfair Display"',software:'"Space Grotesk"',hosp:'"Cormorant Garamond"',food:'Fraunces',edu:'Merriweather',media:'Montserrat',med:'"Source Sans 3"',estate:'"Libre Franklin"'};
-const products=Array.from({length:11},(_,i)=>({n:'Product '+String(i+1).padStart(2,'0'),s:'live',d:'Replace with the real product name and a one-line description.'}));
+const products=[{n:'Hermes',sub:'Hotel Management',s:'live',d:'Front desk to night audit, across as many branches as the group runs.'},{n:'Ceres',sub:'Restaurant Management',s:'live',d:'Floor to kitchen to bill: dine-in, takeaway, delivery and aggregator orders.'},{n:'Vulcan',sub:'HR Management',s:'live',d:'Employee directory, attendance, leave, shifts and payroll.'},{n:'Juno',sub:'Event Management',s:'live',d:'Quotation to check-out for weddings, conferences and banquets.'},{n:'Hercules',sub:'Gym Management',s:'live',d:'Membership plans, class bookings, waitlists and trainers.'},{n:'Apollo',sub:'Hospital Management',s:'live',d:'Patient records and OPD appointments with a live token queue.'},{n:'Agora',sub:'Co-working Spaces',s:'live',d:'Hot desk, dedicated desk and private office memberships.'},{n:'Athena',sub:'Education Management',s:'live',d:'Students, batches and teachers, with parent contact details built in.'},{n:'Fortuna',sub:'Finance & Cashbook',s:'live',d:'Staff or department wallets with an auditable spend trail.'},{n:'Vesta',sub:'Warehouse Management',s:'live',d:'Central stock that flows out to every module and branch.'},{n:'Nexus',sub:'Project & Task Management',s:'live',d:'One kanban board that every module feeds tasks into.'}];
 const DATA={
   n:'Abdul Salam & Co',sub:'Parent company',open:true,
   d:'Parent company of the group. Divisions: Software (Zeta Labs), Hospitality (Zeta Suites, Zeta Marketing Consultancy), Food (Al Taj Kitchens), Education (Al Nuha Foundation), Media & Entertainment (Kagune), Medical (name to be decided), and Real Estate, Logistics, Energy & Investments (Al Ismail Ventures).',
   c:[
   {n:'Software',col:COLORS.software,font:FONTS.software,s:'live',open:true,d:'Software division. Zeta Labs, in partnership with Al Noor Group.',c:[
-    {n:'Zeta Labs',logo:'assets/zeta.png',tag:'Labs',sub:'in partnership with Al Noor Group',s:'live',badge:'11',open:false,d:'Software company in partnership with Al Noor Group. 11 products so far, with more to come. Tap to show the products.',c:[
+    {n:'Zeta Labs',rot:0.4,logo:'assets/zeta.png',tag:'Labs',sub:'in partnership with Al Noor Group',s:'live',badge:'11',open:false,d:'Zeta Labs, the Property Operating System: every department behind a single login, with Zeta AI built into every module. In partnership with Al Noor Group. 11 products live so far, with more to come. Tap to show the products.',c:[
       ...products,
       {n:'More to come',s:'planned',d:'More products are on the way.'}]}]},
   {n:'Hospitality',col:COLORS.hosp,font:FONTS.hosp,s:'planned',open:true,d:'Hospitality industry division, in partnership with Al Noor Group.',c:[
@@ -173,7 +173,7 @@ function layout(){
     const span=c===1?0:Math.max(n.level===2?2.1:1.5,Math.min(Math.PI*0.95,0.5*c));
     const r=Math.max(n.level===1?290:n.level===2?300:210,c>1?c*110/Math.max(span,.01):0)+(n.logo?90:0);
     n.kids.forEach((m,i)=>{
-      m.ang=n.ang+(c===1?0:-span/2+span*i/(c-1));
+      m.ang=n.ang+(n.rot||0)+(c===1?0:-span/2+span*i/(c-1));
       m.x=n.x+Math.cos(m.ang)*r;m.y=n.y+Math.sin(m.ang)*r;place(m)});
   })(root);
 }
