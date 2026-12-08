@@ -6,7 +6,7 @@
 <title>Abdul Salam & Co — Roadmap</title>
 <meta name="claude:search" content="Interactive, draggable mindmap of the Abdul Salam & Co group roadmap. Pan, zoom, drag nodes and tap a node to expand its subsidiaries and read details. Dark, gold-accented corporate site; also a company structure or org map.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@600;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Raleway:wght@700;800&family=Amiri:wght@700&family=DM+Serif+Display&family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Fraunces:wght@600;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Lora:wght@600;700&family=Raleway:wght@700;800&family=Amiri:wght@700&family=DM+Serif+Display&family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f2ec;--ink:#14213d;--mut:#5f6b7e;--gold:#b8892f;--line:#d9d3c7}
 *{box-sizing:border-box}
@@ -104,12 +104,12 @@ button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 /* ============ EDIT YOUR COMPANY HERE ============
    status: live | planned | tbd   ·  open: start expanded
    Rename the "Product" placeholders with the real Zeta Labs products. */
-const COLORS={software:'#1f5fbf',food:'#c8571f',edu:'#1f8a5b',media:'#7a3fa0',med:'#c0392b',estate:'#3f6f73',hosp:'#a87a1e'};
-const FONTS={root:'"Playfair Display"',software:'"Space Grotesk"',hosp:'"Cormorant Garamond"',food:'Fraunces',edu:'Merriweather',media:'Montserrat',med:'"Source Sans 3"',estate:'"Libre Franklin"'};
+const COLORS={software:'#1f5fbf',food:'#c8571f',edu:'#1f8a5b',media:'#7a3fa0',med:'#c0392b',estate:'#3f6f73',hosp:'#a87a1e',trust:'#a63d6f'};
+const FONTS={root:'"Playfair Display"',software:'"Space Grotesk"',hosp:'"Cormorant Garamond"',food:'Fraunces',edu:'Merriweather',media:'Montserrat',med:'"Source Sans 3"',estate:'"Libre Franklin"',trust:'Lora'};
 const products=[{n:'Hermes',sub:'Hotel Management',s:'live',d:'Front desk to night audit, across as many branches as the group runs.'},{n:'Ceres',sub:'Restaurant Management',s:'live',d:'Floor to kitchen to bill: dine-in, takeaway, delivery and aggregator orders.'},{n:'Vulcan',sub:'HR Management',s:'live',d:'Employee directory, attendance, leave, shifts and payroll.'},{n:'Juno',sub:'Event Management',s:'live',d:'Quotation to check-out for weddings, conferences and banquets.'},{n:'Hercules',sub:'Gym Management',s:'live',d:'Membership plans, class bookings, waitlists and trainers.'},{n:'Apollo',sub:'Hospital Management',s:'live',d:'Patient records and OPD appointments with a live token queue.'},{n:'Agora',sub:'Co-working Spaces',s:'live',d:'Hot desk, dedicated desk and private office memberships.'},{n:'Athena',sub:'Education Management',s:'live',d:'Students, batches and teachers, with parent contact details built in.'},{n:'Fortuna',sub:'Finance & Cashbook',s:'live',d:'Staff or department wallets with an auditable spend trail.'},{n:'Vesta',sub:'Warehouse Management',s:'live',d:'Central stock that flows out to every module and branch.'},{n:'Nexus',sub:'Project & Task Management',s:'live',d:'One kanban board that every module feeds tasks into.'}];
 const DATA={
   n:'Abdul Salam & Co',sub:'Parent company',open:true,
-  d:'Parent company of the group. Divisions: Software (Zeta Labs), Hospitality (Zeta Suites, Zeta Marketing Consultancy), Food (Al Taj Kitchens), Education (Al Nuha Foundation), Media & Entertainment (Kagune), Medical (name to be decided), and Real Estate, Logistics, Energy & Investments (Al Ismail Ventures).',
+  d:'Parent company of the group. Divisions: Software (Zeta Labs), Hospitality (Zeta Suites, Zeta Marketing Consultancy), Food (Al Taj Kitchens), Education (Al Nuha Foundation), Media & Entertainment (Kagune), Medical (name to be decided), Trust (Al Zahra Welfare Trust), and Real Estate, Logistics, Energy & Investments (Al Ismail Ventures).',
   c:[
   {n:'Software',col:COLORS.software,font:FONTS.software,s:'live',open:true,d:'Software division. Zeta Labs, in partnership with Al Noor Group.',c:[
     {n:'Zeta Labs',rot:0.4,logo:'assets/zeta.png',tag:'Labs',sub:'in partnership with Al Noor Group',s:'live',badge:'11',open:false,d:'Zeta Labs, the Property Operating System: every department behind a single login, with Zeta AI built into every module. In partnership with Al Noor Group. 11 products live so far, with more to come. Tap to show the products.',c:[
@@ -154,6 +154,8 @@ const DATA={
   {n:'Medical',col:COLORS.med,font:FONTS.med,s:'tbd',open:true,d:'Medical division. Brand name to be decided.',c:[
     {n:'Name to be decided',sub:'Hospital brand',s:'tbd',open:true,d:'Multispeciality and multinational hospitals. The brand name is still to be decided.',c:[
       {n:'Multispeciality & Multinational Hospitals',s:'planned',d:'A network of multispeciality, multinational hospitals.'}]}]},
+  {n:'Trust',col:COLORS.trust,font:FONTS.trust,s:'planned',open:true,d:'Welfare trust, planned to open at the same time as the Medical division.',c:[
+    {n:'Al Zahra Welfare Trust',sub:'Opens with Medical',s:'planned',open:true,d:'Welfare trust of the group, planned to open together with the Medical division.'}]},
   {n:'Real Estate, Logistics, Energy & Investments',col:COLORS.estate,font:FONTS.estate,s:'planned',open:true,d:'Real estate, logistics, energy and utilities, and investments and holdings, under Al Ismail Ventures.',c:[
     {n:'Al Ismail Ventures',font:'"Barlow Condensed"',sub:'Real estate, logistics, energy & investments',s:'planned',open:true,d:'Parent brand for real estate, logistics, energy and utilities, and investments and holdings.',c:[
       {n:'Real Estate',s:'planned',d:'Real estate.'},

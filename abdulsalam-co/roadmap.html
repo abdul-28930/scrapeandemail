@@ -62,7 +62,7 @@ h1{font:700 34px "Playfair Display",serif;margin:0}
 <a class="back" href="index.html">← Group map</a>
 <div class="sub">Abdul Salam &amp; Co</div>
 <h1>10-Year Roadmap · 2027 to 2036</h1>
-<p class="lead">First five years are Zeta-led: Zeta Labs and Zeta Marketing Consultancy run from now, Kagune launches in 2028, and Zeta Suites joins at the start of Year 5. Al Taj, Al Ismail, Al Nuha and Medical follow in the second five years. This is a draft plan, so the dates can move.</p>
+<p class="lead">First five years are Zeta-led: Zeta Labs and Zeta Marketing Consultancy run from now, Kagune launches in 2028, and Zeta Suites joins at the start of Year 5. Al Taj, Al Ismail, Al Nuha, Medical and the Al Zahra Welfare Trust follow in the second five years. This is a draft plan, so the dates can move.</p>
 <p class="hint">Swipe sideways to see all ten years.</p>
 
 <div class="cards" id="cards"></div>
@@ -75,13 +75,14 @@ h1{font:700 34px "Playfair Display",serif;margin:0}
 <span><i style="background:var(--estate)"></i>Al Ismail Ventures</span>
 <span><i style="background:var(--edu)"></i>Al Nuha Foundation</span>
 <span><i style="background:var(--med)"></i>Medical</span>
+<span><i style="background:#a63d6f"></i>Al Zahra Welfare Trust</span>
 <span><i style="background:var(--media)"></i>Kagune</span>
 </div>
 
 <div class="notes">
 <div class="note"><h3>Years 1 to 5: Zeta + Kagune</h3><p>Zeta Labs and ZMC are the main focus from 2027. Kagune launches in 2028 as the media arm. Zeta Suites starts at the beginning of 2031, once the platform and revenue-management results are proven.</p></div>
 <div class="note"><h3>India first, then abroad</h3><p>2027 and 2028 are India only. First overseas pilots in 2029, then international markets grow slowly from 2030.</p></div>
-<div class="note"><h3>Years 6 to 10: the rest of the group</h3><p>Al Taj in 2032, Al Ismail in 2033, Al Nuha in 2034, Medical from 2035 with the first hospital opening in 2036.</p></div>
+<div class="note"><h3>Years 6 to 10: the rest of the group</h3><p>Al Taj in 2032, Al Ismail in 2033, Al Nuha in 2034, Medical and the Al Zahra Welfare Trust from 2035, with the first hospital opening in 2036.</p></div>
 <div class="note"><h3>Still to decide</h3><p>A second-country hospital would land after 2036 unless Medical starts earlier. Dates after 2031 are still a draft.</p></div>
 </div>
 </div>
@@ -110,7 +111,9 @@ const rows=[
  {t:'Al Nuha Foundation',s:'Schools, universities, institutions',c:'#1f8a5b',bars:[
    [8,9,null,'First school'],[9,11,null,'More schools, university planned']]},
  {t:'Medical',s:'Brand name to be decided',c:'#c0392b',bars:[
-   [9,10,null,'Choose name, plan & build'],[10,11,null,'First hospital opens']]}
+   [9,10,null,'Choose name, plan & build'],[10,11,null,'First hospital opens']]},
+ {t:'Al Zahra Welfare Trust',s:'Opens with Medical',c:'#a63d6f',bars:[
+   [9,11,null,'Opens together with Medical']]}
 ];
 const el=document.getElementById('chart');
 let h='<div class="row phase"><div></div><div class="p p1">First 5 years · Zeta + Kagune</div><div class="p p2">Next 5 years · the rest of the group</div></div>';
