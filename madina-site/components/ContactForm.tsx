@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { FaWhatsapp } from "react-icons/fa6";
+import { ArrowRight } from "lucide-react";
 import { waLink } from "@/lib/site";
 
 export default function ContactForm() {
@@ -20,7 +22,7 @@ export default function ContactForm() {
         </select>
       </label>
       <label>Tell us briefly (optional)<textarea rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} /></label>
-      <button className="btn btn-gold" type="submit">Continue on WhatsApp →</button>
+      <button className="btn btn-gold" type="submit"><FaWhatsapp size={18} aria-hidden /> Continue on WhatsApp <ArrowRight size={16} aria-hidden /></button>
     </form>
   );
 }

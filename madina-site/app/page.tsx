@@ -2,6 +2,9 @@ import Header from "@/components/Header";
 import Stats from "@/components/Stats";
 import Reveal from "@/components/Reveal";
 import Botanical from "@/components/Botanical";
+import Icon from "@/components/Icon";
+import { FaWhatsapp } from "react-icons/fa6";
+import { Download, MapPin, Clock, Phone, Sparkles, ArrowRight } from "lucide-react";
 import Fx from "@/components/Fx";
 import CourseTabs from "@/components/CourseTabs";
 import ContactForm from "@/components/ContactForm";
@@ -30,7 +33,7 @@ export default function Page() {
           <div className="hero-veil" aria-hidden />
           <div className="wrap hero-c">
             <span className="bismillah glow-soft" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</span>
-            <h1><span className="line l1">Your health is in</span> <span className="nb line l2"><span className="glow-gold">good</span> <i className="squircle inline" aria-hidden>🌿</i> <span className="glow-gold">hands</span></span></h1>
+            <h1><span className="line l1">Your health is in</span> <span className="nb line l2"><span className="glow-gold">good</span> <i className="squircle inline" aria-hidden><Icon name="leaf" /></i> <span className="glow-gold">hands</span></span></h1>
             <p>One-on-one personalised diet plans, lifestyle therapy, acupressure &amp; cupping (Hijama) — to improve your health and heal modern-day diseases, naturally.</p>
             <div className="cta-row">
               <a className="pill big" href={book} target="_blank" rel="noopener noreferrer">Become a client</a>
@@ -39,10 +42,10 @@ export default function Page() {
           </div>
           <a className="tilt-card glass" href={book} target="_blank" rel="noopener noreferrer">
             <span>Chat with us on WhatsApp and get a free first-call guidance.</span>
-            <i className="squircle sm" aria-hidden>💬</i>
-            <b className="pill tiny">Message us →</b>
+            <i className="squircle sm" aria-hidden><Icon name="chat" /></i>
+            <b className="pill tiny">Message us <ArrowRight size={12} aria-hidden /></b>
           </a>
-          <i className="squircle fl a" aria-hidden>🥗</i><i className="squircle fl b" aria-hidden>🤲</i><i className="squircle fl c" aria-hidden>🏺</i>
+          <i className="squircle fl a" aria-hidden><Icon name="salad" /></i><i className="squircle fl b" aria-hidden><Icon name="hands" /></i><i className="squircle fl c" aria-hidden><Icon name="cupping" /></i>
         </section>
 
         <Stats />
@@ -60,7 +63,7 @@ export default function Page() {
             <Head eyebrow="What we help with" title="Conditions we care for" sub="From metabolic disorders to chronic pain — our holistic therapies are designed to heal naturally and sustainably." />
             <div className="grid cond-grid">
               {conditions.map(([t, s], i) => (
-                <Reveal key={t} delay={(i % 4) * 70}><div className="card cond"><span className="dot" aria-hidden>✦</span><h3>{t}</h3><p>{s}</p></div></Reveal>
+                <Reveal key={t} delay={(i % 4) * 70}><div className="card cond"><span className="dot" aria-hidden><Sparkles size={16} /></span><h3>{t}</h3><p>{s}</p></div></Reveal>
               ))}
             </div>
           </div>
@@ -81,7 +84,7 @@ export default function Page() {
                     <h3>Personalised diet &amp; lifestyle therapy</h3>
                     <p>One-on-one clinical nutrition and habit coaching designed around your body, history and routine — treating the root cause, not just symptoms.</p>
                     <ul className="ticks light">{services.slice(0, 2).map((x) => <li key={x.title}>{x.title}</li>)}</ul>
-                    <a className="pill soft" href={book} target="_blank" rel="noopener noreferrer">⬇ Book a diet consult</a>
+                    <a className="pill soft" href={book} target="_blank" rel="noopener noreferrer"><Download size={16} aria-hidden /> Book a diet consult</a>
                   </div>
                 </div>
               </Reveal>
@@ -90,7 +93,7 @@ export default function Page() {
                   <div className="mp-in center">
                     <h3>Choose your therapy</h3>
                     <div className="tiles">
-                      {services.map((x) => <a key={x.title} className="tile" href={waLink(`Assalamu alaikum, I would like to know more about ${x.title}.`)} target="_blank" rel="noopener noreferrer"><i className="squircle" aria-hidden>{x.icon}</i><b>{x.title}</b><em>Tap to enquire</em></a>)}
+                      {services.map((x) => <a key={x.title} className="tile" href={waLink(`Assalamu alaikum, I would like to know more about ${x.title}.`)} target="_blank" rel="noopener noreferrer"><i className="squircle" aria-hidden><Icon name={x.icon as never} /></i><b>{x.title}</b><em>Tap to enquire</em></a>)}
                     </div>
                     <p className="mp-note">Acupressure and Hijama sessions are performed by trained practitioners with strict hygiene.</p>
                     <a className="pill soft" href={book} target="_blank" rel="noopener noreferrer">See availability</a>
@@ -152,7 +155,7 @@ export default function Page() {
             <Head eyebrow="Credentials" title="Certified & recognised" />
             <div className="grid cred-grid">
               {credentials.map(([a, b], i) => (
-                <Reveal key={a} delay={i * 70}><div className="card cred"><span aria-hidden>🏅</span><h3>{a}</h3><p>{b}</p></div></Reveal>
+                <Reveal key={a} delay={i * 70}><div className="card cred"><span aria-hidden><Icon name="award" size={30} /></span><h3>{a}</h3><p>{b}</p></div></Reveal>
               ))}
             </div>
           </div>
@@ -185,10 +188,10 @@ export default function Page() {
               <h2>Begin your healing journey</h2>
               <div className="rule left" aria-hidden><i /></div>
               <address>
-                <b>Address</b>
+                <b><MapPin size={14} aria-hidden /> Address</b>
                 {site.address.map((l) => <span key={l}>{l}</span>)}
-                <b>Hours</b><span>{site.hours}</span>
-                <b>Phone</b><span>{site.phoneDisplay}</span>
+                <b><Clock size={14} aria-hidden /> Hours</b><span>{site.hours}</span>
+                <b><Phone size={14} aria-hidden /> Phone</b><span>{site.phoneDisplay}</span>
               </address>
               <iframe title="Map to Madina Health & Wellness Centre" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`} />
@@ -208,7 +211,7 @@ export default function Page() {
       </footer>
 
       <a className="fab" href={book} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.100-1.100l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.7.800-.8 1-.3.100-.5 0a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.6a2.700 2.700 0 0 0 1.800-1.200 2.200 2.200 0 0 0 .2-1.200c-.1-.1-.3-.2-.5-.3z"/></svg>
+        <FaWhatsapp size={30} aria-hidden />
       </a>
     </>
   );

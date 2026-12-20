@@ -40,10 +40,10 @@ export const conditions = [
 ];
 
 export const services = [
-  { icon: "🥗", title: "Personalised Diet Plans", text: "One-on-one clinical nutrition designed around your body, medical history and daily routine." },
-  { icon: "🌿", title: "Lifestyle Therapy", text: "Sleep, stress, movement and habit coaching that treats the root cause, not just symptoms." },
-  { icon: "🤲", title: "Acupressure Therapy", text: "Meridian-based pressure point treatment for pain, stress and metabolic concerns." },
-  { icon: "🏺", title: "Hijama (Cupping)", text: "Traditional Prophetic wet & dry cupping with strict hygiene and careful patient management." },
+  { icon: "salad", title: "Personalised Diet Plans", text: "One-on-one clinical nutrition designed around your body, medical history and daily routine." },
+  { icon: "leaf", title: "Lifestyle Therapy", text: "Sleep, stress, movement and habit coaching that treats the root cause, not just symptoms." },
+  { icon: "hands", title: "Acupressure Therapy", text: "Meridian-based pressure point treatment for pain, stress and metabolic concerns." },
+  { icon: "cupping", title: "Hijama (Cupping)", text: "Traditional Prophetic wet & dry cupping with strict hygiene and careful patient management." },
 ];
 
 export const steps = [

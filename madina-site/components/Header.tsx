@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Sparkles } from "lucide-react";
 import { site, waLink } from "@/lib/site";
 
 const links = [["Conditions", "#conditions"], ["Services", "#services"], ["Courses", "#courses"], ["About", "#about"], ["FAQ", "#faq"], ["Contact", "#contact"]];
@@ -12,7 +13,7 @@ export default function Header() {
     <header className={solid ? "hdr solid" : "hdr"}>
       <div className="wrap hdr-in">
         <a href="#top" className="brand" aria-label={site.name}>
-          <span className="brand-mark" aria-hidden>✦</span>
+          <span className="brand-mark" aria-hidden><Sparkles size={24} strokeWidth={1.8} /></span>
           <span><b>Madina</b><small>Health &amp; Wellness Centre</small></span>
         </a>
         <nav className={open ? "nav open" : "nav"} aria-label="Primary">

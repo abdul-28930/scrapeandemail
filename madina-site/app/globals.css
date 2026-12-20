@@ -417,3 +417,19 @@ body::before{background-size:140% 140%,140% 140%,140% 140%,140% 140%,auto;animat
 .mq-track span{white-space:nowrap;padding-right:10px}
 .marquee:hover .mq-track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
+
+/* fixes: contact section needs its dark glass backdrop; icon sizing */
+.dark.pattern{background:radial-gradient(500px 400px at 10% 0,rgba(201,162,75,.35),transparent 60%),radial-gradient(600px 500px at 95% 100%,rgba(47,143,108,.5),transparent 60%),linear-gradient(160deg,#0F4C3A,#0A2E24);margin:12px;border-radius:36px}
+.dark .eyebrow{color:#ffe7a8}
+.dark address,.dark address span{color:#e4f1ec}
+.dark address b{display:flex;align-items:center;gap:6px;color:#ffe7a8}
+.squircle svg{width:1em;height:1em;display:block}
+.squircle.big svg{width:.9em;height:.9em}
+.dot svg{display:block;margin-bottom:2px}
+.cred span svg{color:var(--gold)}
+.brand-mark{display:grid;place-items:center}
+.btn-gold,.pill,.form button{gap:8px}
+.fab svg{display:block}
+.tile .squircle{color:var(--em)}
+.squircle{color:#fff}
+.squircle.inline svg{width:1em;height:1em}
