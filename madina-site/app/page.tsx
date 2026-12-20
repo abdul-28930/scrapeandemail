@@ -3,11 +3,12 @@ import Stats from "@/components/Stats";
 import Reveal from "@/components/Reveal";
 import Botanical from "@/components/Botanical";
 import Bento from "@/components/Bento";
+import CoursesBento from "@/components/CoursesBento";
+import AboutBento from "@/components/AboutBento";
 import Icon from "@/components/Icon";
 import { FaWhatsapp, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { Download, MapPin, Clock, Phone, Sparkles, ArrowRight } from "lucide-react";
 import Fx from "@/components/Fx";
-import CourseTabs from "@/components/CourseTabs";
 import ContactForm from "@/components/ContactForm";
 import { site, waLink, conditions, services, steps, courses, founderPoints, credentials, testimonials, faqs } from "@/lib/site";
 
@@ -107,40 +108,9 @@ export default function Page() {
 
         <Bento />
 
-        <section id="courses" className="sec botan">
-          <Botanical seed={23} />
-          <div className="wrap rel">
-            <Reveal className="big-head light">
-              <span className="eyebrow">Education &amp; training</span>
-              <h2>Learn to care for your family, at home</h2>
-              <p>Gain skills in Thibb, cupping therapy and clinical nutrition from an experienced practitioner.</p>
-            </Reveal>
-            <Reveal delay={100}><CourseTabs /></Reveal>
-          </div>
-        </section>
+        <CoursesBento />
 
-        <section id="about" className="sec">
-          <div className="wrap about">
-            <Reveal>
-              <span className="eyebrow">About us</span>
-              <h2>Wellness begins at home</h2>
-              <div className="rule left" aria-hidden><i /></div>
-              <p>At Madina Health &amp; Wellness Centre we provide holistic, personalised health care and training rooted in natural healing — combining modern dietetics, lifestyle therapy, Thibb, acupressure and cupping to address the root cause of illness.</p>
-              <p>We teach time-tested practices of Thibb, Acupressure and Aromatherapy so everyday people can step into the role of a <b>“home therapist”</b> — confidently caring for themselves and their loved ones, and addressing minor ailments before they escalate.</p>
-              <p className="quote">Compassionate, holistic care — always just a touch or a breath away.</p>
-            </Reveal>
-            <Reveal delay={120}>
-              <div className="founder">
-                <div className="portrait" aria-label="Photo of Syed Abdul Ahad (to be added)"><span>SA</span></div>
-                <span className="eyebrow">Founder</span>
-                <h3>Syed Abdul Ahad</h3>
-                <small>M.Sc, M.Acu, DND, DCP</small>
-                <p>With over 12 years of hands-on clinical experience, he combines evidence-based modern dietetics with traditional Islamic healing practices — treating patients across India &amp; abroad and training hundreds of practitioners.</p>
-                <ul className="ticks">{founderPoints.map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <AboutBento />
 
         <section className="sec sage">
           <div className="wrap">
