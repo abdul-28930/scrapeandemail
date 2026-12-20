@@ -3,7 +3,7 @@ import Stats from "@/components/Stats";
 import Reveal from "@/components/Reveal";
 import Botanical from "@/components/Botanical";
 import Icon from "@/components/Icon";
-import { FaWhatsapp } from "react-icons/fa6";
+import { FaWhatsapp, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { Download, MapPin, Clock, Phone, Sparkles, ArrowRight } from "lucide-react";
 import Fx from "@/components/Fx";
 import CourseTabs from "@/components/CourseTabs";
@@ -204,6 +204,11 @@ export default function Page() {
       <footer className="foot">
         <div className="wrap">
           <b>{site.name}</b>
+          <div className="socials">
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram size={20} /></a>
+            <a href={site.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><FaYoutube size={20} /></a>
+            <a href={waLink("Assalamu alaikum")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={20} /></a>
+          </div>
           <p>Approved &amp; recognised · Reg. No: 72/2016 · THAAHAA</p>
           <p className="disc">Information on this site is educational and is not a substitute for professional medical advice, diagnosis or emergency care. Consult your doctor before changing medication.</p>
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>

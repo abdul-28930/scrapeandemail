@@ -9,8 +9,8 @@ export const site = {
   hours: "Mon – Sat · 10:00 AM – 7:00 PM", // TODO(client): confirm
   address: ["No.21, Muhammed Hussain Khan Lane,", "Dr. Besant Road, Royapettah,", "Chennai – 600 014"],
   mapQuery: "Muhammed Hussain Khan Lane, Dr. Besant Road, Royapettah, Chennai 600014",
-  instagram: "#", // TODO(client)
-  youtube: "#", // TODO(client)
+  instagram: "https://www.instagram.com/", // TODO(client): replace with the clinic profile URL
+  youtube: "https://www.youtube.com/", // TODO(client): replace with the clinic channel URL
 };
 
 export function waLink(message: string) {
