@@ -334,3 +334,86 @@ h1,h2,h3{font-family:var(--sans),system-ui,sans-serif;font-weight:500;letter-spa
 .blur-mesh .mp-in h3,.blur-mesh .tile b{color:#17384f}
 .blur-mesh .mp-note{color:#2a4a5e;opacity:1}
 .blur-mesh .pill{color:#17384f;background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+
+/* ===== Motion, glow & hover layer ===== */
+/* decorative things must never look clickable */
+.fl,.botanical,.orb,.hero-veil{pointer-events:none;user-select:none}
+.tile{text-decoration:none;cursor:pointer;transition:transform .3s,filter .3s}
+.tile em{font-style:normal;font-size:.68rem;opacity:0;transform:translateY(4px);transition:.3s;color:#17384f}
+.tile:hover em,.tile:focus-visible em{opacity:.9;transform:none}
+.tile:hover{transform:translateY(-6px)}
+.tile:hover .squircle{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 0 34px rgba(255,255,255,.8)}
+
+/* animated aurora backdrop */
+body::before{background-size:140% 140%,140% 140%,140% 140%,140% 140%,auto;animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{0%{background-position:0 0,100% 0,0 100%,100% 100%,0 0}100%{background-position:12% 10%,88% 14%,10% 88%,90% 86%,0 0}}
+
+/* glow text */
+.glow-gold{color:#ffe7a8;text-shadow:0 0 18px rgba(255,214,120,.75),0 0 46px rgba(255,200,90,.45);animation:glow 3.4s ease-in-out infinite alternate}
+.glow-soft{text-shadow:0 0 16px rgba(255,231,168,.7);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 10px rgba(255,214,120,.45),0 0 26px rgba(255,200,90,.25)}to{text-shadow:0 0 22px rgba(255,214,120,.95),0 0 60px rgba(255,200,90,.6)}}
+.hero h1{text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.big-head.light h2,.stat b{text-shadow:0 0 28px rgba(255,255,255,.25)}
+.stat b{background:linear-gradient(90deg,#0F4C3A,#B48A2C,#0F4C3A);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.eyebrow{text-shadow:0 0 14px rgba(201,162,75,.55)}
+
+/* hero entrance */
+.hero-c>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-c>:nth-child(1){animation-delay:.1s}.hero-c>:nth-child(2){animation-delay:.25s}.hero-c>:nth-child(3){animation-delay:.45s}.hero-c>:nth-child(4){animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.tilt-card{animation:riseT 1s .9s both,bobT 8s 2s ease-in-out infinite}
+@keyframes riseT{from{opacity:0;transform:rotate(-8deg) translateY(30px)}to{opacity:1;transform:rotate(-8deg)}}
+@keyframes bobT{50%{transform:rotate(-8deg) translateY(-10px)}}
+.hero .botanical{animation:drift 26s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes drift{from{transform:scale(1.04) translateX(-1.2%)}to{transform:scale(1.09) translateX(1.2%) translateY(-1%)}}
+.botan .botanical{animation:drift 30s ease-in-out infinite alternate}
+
+/* glowing, shimmering buttons */
+.btn-gold,.pill{position:relative;overflow:hidden}
+.btn-gold::after,.pill.big::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{55%,100%{transform:translateX(120%)}}
+.pill.big:first-child{box-shadow:0 0 0 0 rgba(255,231,168,.6),0 0 28px rgba(255,214,120,.35);animation:ring 2.8s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 16px rgba(255,231,168,0),0 0 28px rgba(255,214,120,.35)}100%{box-shadow:0 0 0 0 rgba(255,231,168,0),0 0 28px rgba(255,214,120,.35)}}
+.pill:hover,.btn-gold:hover{box-shadow:0 0 34px rgba(255,214,120,.65);filter:brightness(1.06)}
+.nav a:not(.btn){position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .3s}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+
+/* glass cards: spotlight + glow + 3D tilt */
+.card,.tile{--rx:0deg;--ry:0deg;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d}
+.card:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);box-shadow:0 0 0 1px rgba(201,162,75,.7),0 22px 55px rgba(15,76,58,.2),0 0 38px rgba(201,162,75,.35)}
+.card,.founder,.formcard,.faq,.stats-grid,.glass-panel,.mesh-panel{position:relative;overflow:hidden}
+.tilt-card{overflow:hidden}
+.card::before,.founder::before,.formcard::before,.faq::before,.stats-grid::before,.glass-panel::before,.tilt-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,236,170,.45),transparent 65%)}
+.card:hover::before,.founder:hover::before,.formcard:hover::before,.faq:hover::before,.stats-grid:hover::before,.glass-panel:hover::before,.tilt-card:hover::before{opacity:1}
+.glass-panel:hover{box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 60px rgba(255,214,120,.18)}
+.cond .dot,.ico{transition:transform .4s,text-shadow .4s}
+.card:hover .dot{transform:rotate(180deg) scale(1.4);text-shadow:0 0 14px rgba(201,162,75,.9)}
+.card:hover .ico{transform:scale(1.12) rotate(-6deg)}
+.faq{transition:box-shadow .3s,transform .3s}.faq:hover{transform:translateX(4px);box-shadow:0 0 30px rgba(201,162,75,.3)}
+.faq[open]{box-shadow:0 0 34px rgba(201,162,75,.35)}
+.founder{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.portrait{box-shadow:0 0 0 0 rgba(201,162,75,.5);animation:ring2 3s infinite}
+@keyframes ring2{70%{box-shadow:0 0 0 18px rgba(201,162,75,0)}}
+.num{transition:transform .3s,box-shadow .3s}
+.steps li:hover .num{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 0 30px rgba(201,162,75,.8)}
+.badge{box-shadow:0 0 14px rgba(201,162,75,.35)}
+.tags li{transition:background .25s,box-shadow .25s}.tags li:hover{background:rgba(255,255,255,.25);box-shadow:0 0 14px rgba(255,255,255,.4)}
+.tab{transition:background .25s,box-shadow .25s}.tab:hover{background:rgba(255,255,255,.18)}.tab.on{box-shadow:0 0 22px rgba(255,255,255,.35)}
+.squircle.big{animation:float 6s ease-in-out infinite;box-shadow:0 0 50px rgba(255,255,255,.35),0 14px 40px rgba(0,0,0,.25)}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:ping 2.6s infinite}
+@keyframes ping{to{transform:scale(1.5);opacity:0}}
+
+/* heading reveal: blur-in */
+.reveal{filter:blur(6px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.reveal.in{filter:none}
+.rule i{transform:scaleX(0);transition:transform 1s .3s}.reveal.in .rule i{transform:scaleX(1)}
+
+/* marquee */
+.marquee{overflow:hidden;margin:46px 0 -10px;padding:14px 0;background:rgba(255,255,255,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid rgba(255,255,255,.8);position:relative;z-index:4}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite;color:var(--em);font-weight:500;letter-spacing:.06em;font-size:.95rem;text-shadow:0 0 16px rgba(201,162,75,.4)}
+.mq-track span{white-space:nowrap;padding-right:10px}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}

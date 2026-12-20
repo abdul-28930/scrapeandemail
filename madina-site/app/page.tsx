@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Stats from "@/components/Stats";
 import Reveal from "@/components/Reveal";
 import Botanical from "@/components/Botanical";
+import Fx from "@/components/Fx";
 import CourseTabs from "@/components/CourseTabs";
 import ContactForm from "@/components/ContactForm";
 import { site, waLink, conditions, services, steps, courses, founderPoints, credentials, testimonials, faqs } from "@/lib/site";
@@ -21,14 +22,15 @@ export default function Page() {
   const book = waLink("Assalamu alaikum, I would like to book a consultation.");
   return (
     <>
+      <Fx />
       <Header />
       <main id="top">
         <section className="hero">
           <Botanical seed={11} />
           <div className="hero-veil" aria-hidden />
           <div className="wrap hero-c">
-            <span className="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</span>
-            <h1>Your health is in <span className="nb">good <i className="squircle inline" aria-hidden>🌿</i> hands</span></h1>
+            <span className="bismillah glow-soft" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</span>
+            <h1><span className="line l1">Your health is in</span> <span className="nb line l2"><span className="glow-gold">good</span> <i className="squircle inline" aria-hidden>🌿</i> <span className="glow-gold">hands</span></span></h1>
             <p>One-on-one personalised diet plans, lifestyle therapy, acupressure &amp; cupping (Hijama) — to improve your health and heal modern-day diseases, naturally.</p>
             <div className="cta-row">
               <a className="pill big" href={book} target="_blank" rel="noopener noreferrer">Become a client</a>
@@ -44,6 +46,14 @@ export default function Page() {
         </section>
 
         <Stats />
+
+        <div className="marquee" aria-hidden>
+          <div className="mq-track">
+            {[0, 1].map((k) => (
+              <span key={k}>✦ Personalised Diet Plans ✦ Hijama (Cupping) ✦ Acupressure ✦ Lifestyle Therapy ✦ Thibb Courses ✦ Online &amp; In-Clinic ✦ PCOS · Thyroid · Fatty Liver ✦ </span>
+            ))}
+          </div>
+        </div>
 
         <section id="conditions" className="sec">
           <div className="wrap">
@@ -80,7 +90,7 @@ export default function Page() {
                   <div className="mp-in center">
                     <h3>Choose your therapy</h3>
                     <div className="tiles">
-                      {services.map((x) => <div key={x.title} className="tile"><i className="squircle" aria-hidden>{x.icon}</i><b>{x.title}</b></div>)}
+                      {services.map((x) => <a key={x.title} className="tile" href={waLink(`Assalamu alaikum, I would like to know more about ${x.title}.`)} target="_blank" rel="noopener noreferrer"><i className="squircle" aria-hidden>{x.icon}</i><b>{x.title}</b><em>Tap to enquire</em></a>)}
                     </div>
                     <p className="mp-note">Acupressure and Hijama sessions are performed by trained practitioners with strict hygiene.</p>
                     <a className="pill soft" href={book} target="_blank" rel="noopener noreferrer">See availability</a>
