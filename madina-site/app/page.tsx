@@ -1,6 +1,8 @@
 import Header from "@/components/Header";
 import Stats from "@/components/Stats";
 import Reveal from "@/components/Reveal";
+import Botanical from "@/components/Botanical";
+import CourseTabs from "@/components/CourseTabs";
 import ContactForm from "@/components/ContactForm";
 import { site, waLink, conditions, services, steps, courses, founderPoints, credentials, testimonials, faqs } from "@/lib/site";
 
@@ -22,32 +24,23 @@ export default function Page() {
       <Header />
       <main id="top">
         <section className="hero">
-          <div className="wrap hero-in">
-            <div className="hero-copy">
-              <span className="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</span>
-              <h1>Heal naturally.<br /><em>Live fully.</em></h1>
-              <p>One-on-one personalised diet plans, lifestyle therapy, acupressure &amp; cupping therapy (Hijama) — to improve your health and heal a number of modern-day diseases, naturally.</p>
-              <div className="cta-row">
-                <a className="btn btn-gold" href={book} target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
-                <a className="btn btn-ghost" href="#courses">Explore Courses</a>
-              </div>
-              <ul className="chips">
-                <li>✓ Online &amp; in-clinic</li><li>✓ 12+ years experience</li><li>✓ Registered practitioner</li>
-              </ul>
-            </div>
-            <div className="hero-art" aria-hidden>
-              <div className="orb o1" /><div className="orb o2" />
-              <div className="glass consult">
-                <div className="c-top"><span className="avatar">SA</span><div><b>Online Consultation</b><small>with Syed Abdul Ahad</small></div><span className="live">● Live</span></div>
-                <div className="slots"><span>10:00</span><span className="on">11:30</span><span>02:00</span><span>04:30</span></div>
-                <div className="c-row"><span>🥗 Diet</span><span>🤲 Acupressure</span><span>🏺 Hijama</span></div>
-                <div className="c-btn">Book your slot →</div>
-              </div>
-              <div className="glass float f1">4.8★<small>Google rating</small></div>
-              <div className="glass float f2">5000+<small>Happy clients</small></div>
-              <div className="glass float f3">🌿 100% natural<small>Root-cause care</small></div>
+          <Botanical seed={11} />
+          <div className="hero-veil" aria-hidden />
+          <div className="wrap hero-c">
+            <span className="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</span>
+            <h1>Your health is in <span className="nb">good <i className="squircle inline" aria-hidden>🌿</i> hands</span></h1>
+            <p>One-on-one personalised diet plans, lifestyle therapy, acupressure &amp; cupping (Hijama) — to improve your health and heal modern-day diseases, naturally.</p>
+            <div className="cta-row">
+              <a className="pill big" href={book} target="_blank" rel="noopener noreferrer">Become a client</a>
+              <a className="pill big soft" href="#courses">Explore courses</a>
             </div>
           </div>
+          <a className="tilt-card glass" href={book} target="_blank" rel="noopener noreferrer">
+            <span>Chat with us on WhatsApp and get a free first-call guidance.</span>
+            <i className="squircle sm" aria-hidden>💬</i>
+            <b className="pill tiny">Message us →</b>
+          </a>
+          <i className="squircle fl a" aria-hidden>🥗</i><i className="squircle fl b" aria-hidden>🤲</i><i className="squircle fl c" aria-hidden>🏺</i>
         </section>
 
         <Stats />
@@ -63,13 +56,37 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="services" className="sec sage pattern">
+        <section id="services" className="sec soft-blue">
           <div className="wrap">
-            <Head eyebrow="Our services" title="Care rooted in tradition, guided by science" sub="We combine modern dietetics with Thibb, acupressure and cupping to address the root cause of illness — not just symptoms." />
-            <div className="grid svc-grid">
-              {services.map((s, i) => (
-                <Reveal key={s.title} delay={i * 80}><div className="card svc"><div className="ico" aria-hidden>{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p></div></Reveal>
-              ))}
+            <Reveal className="big-head">
+              <span className="eyebrow">Our services</span>
+              <h2>Traditional healing and an individual approach to each client</h2>
+            </Reveal>
+            <div className="duo">
+              <Reveal>
+                <div className="mesh-panel dark-mesh">
+                  <Botanical seed={4} density={0.8} />
+                  <div className="mp-in">
+                    <small>What we offer</small>
+                    <h3>Personalised diet &amp; lifestyle therapy</h3>
+                    <p>One-on-one clinical nutrition and habit coaching designed around your body, history and routine — treating the root cause, not just symptoms.</p>
+                    <ul className="ticks light">{services.slice(0, 2).map((x) => <li key={x.title}>{x.title}</li>)}</ul>
+                    <a className="pill soft" href={book} target="_blank" rel="noopener noreferrer">⬇ Book a diet consult</a>
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal delay={120}>
+                <div className="mesh-panel blur-mesh">
+                  <div className="mp-in center">
+                    <h3>Choose your therapy</h3>
+                    <div className="tiles">
+                      {services.map((x) => <div key={x.title} className="tile"><i className="squircle" aria-hidden>{x.icon}</i><b>{x.title}</b></div>)}
+                    </div>
+                    <p className="mp-note">Acupressure and Hijama sessions are performed by trained practitioners with strict hygiene.</p>
+                    <a className="pill soft" href={book} target="_blank" rel="noopener noreferrer">See availability</a>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -85,22 +102,15 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="courses" className="sec dark pattern">
-          <div className="wrap">
-            <Head light eyebrow="Education & training" title="Health courses we offer" sub="Gain skills in Thibb, cupping therapy and clinical nutrition from an experienced practitioner." />
-            <div className="grid course-grid">
-              {courses.map((c, i) => (
-                <Reveal key={c.title} delay={i * 90}>
-                  <article className="course">
-                    <span className="badge">Home Therapist Programme</span>
-                    <h3>{c.title}</h3>
-                    <p>{c.text}</p>
-                    <ul className="tags">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <a className="btn btn-gold" target="_blank" rel="noopener noreferrer" href={waLink(`Assalamu alaikum, I'd like to enquire about the "${c.title}".`)}>Enquire Now</a>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+        <section id="courses" className="sec botan">
+          <Botanical seed={23} />
+          <div className="wrap rel">
+            <Reveal className="big-head light">
+              <span className="eyebrow">Education &amp; training</span>
+              <h2>Learn to care for your family, at home</h2>
+              <p>Gain skills in Thibb, cupping therapy and clinical nutrition from an experienced practitioner.</p>
+            </Reveal>
+            <Reveal delay={100}><CourseTabs /></Reveal>
           </div>
         </section>
 

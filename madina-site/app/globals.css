@@ -242,3 +242,95 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .fab{backdrop-filter:blur(6px)}
 .brand small{color:#8a6a1f}
 .brand-mark{color:#b48a2c}
+
+/* ===== Botanical / telehealth glass v2 ===== */
+h1,h2,h3{font-family:var(--sans),system-ui,sans-serif;font-weight:500;letter-spacing:-.035em}
+.botanical{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.rel{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-weight:500;font-size:.95rem;color:#fff;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition:background .2s,transform .2s}
+.pill:hover{background:rgba(255,255,255,.34);transform:translateY(-2px)}
+.pill.big{padding:16px 38px;font-size:1.02rem}
+.pill.soft{background:rgba(255,255,255,.14)}
+.pill.tiny{padding:6px 16px;font-size:.72rem}
+.squircle{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:22px;font-style:normal;font-size:1.9rem;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.15));border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(8px)}
+.squircle.sm{width:48px;height:48px;border-radius:16px;font-size:1.3rem}
+.squircle.big{width:170px;height:170px;border-radius:52px;font-size:4.4rem}
+.squircle.inline{width:.9em;height:.78em;font-size:inherit;border-radius:.26em;vertical-align:-.04em;margin:0 .08em;font-size:inherit}
+.squircle.inline{font-size:.5em;width:1.6em;height:1.4em;border-radius:.5em}
+
+/* header */
+.hdr{position:fixed;left:0;right:0;top:12px;margin:0;z-index:70}
+.hdr-in{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);transition:background .3s}
+.brand,.nav,.nav a{color:#fff}
+.brand small{color:#bfeedd}.brand-mark{color:#ffe7a8}
+.burger i{background:#fff}
+.hdr.solid .hdr-in{background:rgba(255,255,255,.7)}
+.hdr.solid .brand,.hdr.solid .nav,.hdr.solid .nav a:not(.btn){color:var(--em-d)}
+.hdr.solid .brand small{color:#8a6a1f}.hdr.solid .brand-mark{color:#b48a2c}
+.hdr.solid .burger i{background:var(--em-d)}
+@media(max-width:900px){.nav{background:rgba(10,46,36,.88)}.nav a{color:#fff}.hdr.solid .nav,.hdr.solid .nav a:not(.btn){color:#fff}}
+
+/* hero */
+.hero{margin:12px;border-radius:36px;min-height:min(92vh,860px);padding:0;display:grid;place-items:center;overflow:hidden;position:relative;color:#fff;background:radial-gradient(900px 600px at 70% 10%,rgba(86,190,170,.45),transparent 60%),radial-gradient(700px 500px at 10% 30%,rgba(31,154,120,.35),transparent 60%),linear-gradient(170deg,#12503f 0,#0a2e24 55%,#06201a)}
+.hero .botanical{opacity:.95}
+.hero-veil{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,rgba(6,32,26,.15),rgba(6,32,26,.55));z-index:1}
+.hero-c{position:relative;z-index:2;text-align:center;padding:130px 0 150px;display:flex;flex-direction:column;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.8rem,8vw,6.6rem);line-height:.98;letter-spacing:-.05em;max-width:12.5em;font-weight:500}
+.hero h1 .nb{white-space:nowrap}
+.hero p{color:#e4f3ec;max-width:640px;font-size:1.1rem;margin:26px auto 34px}
+.bismillah{text-align:center;color:#ffe7a8;margin-bottom:12px}
+.hero .cta-row{justify-content:center}
+.tilt-card{position:absolute;z-index:3;right:5%;bottom:7%;width:290px;padding:16px 18px;border-radius:24px;transform:rotate(-8deg);display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;color:#fff;font-size:.82rem;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);transition:transform .3s}
+.tilt-card:hover{transform:rotate(-3deg) scale(1.03)}
+.tilt-card .pill{grid-column:1/-1;justify-self:start}
+.fl{position:absolute;z-index:2;animation:bob 7s ease-in-out infinite}
+.fl.a{left:9%;top:26%;transform:rotate(-12deg)}.fl.b{right:11%;top:22%;animation-delay:-2s;transform:rotate(10deg)}.fl.c{left:15%;bottom:16%;animation-delay:-4s;transform:rotate(8deg);width:52px;height:52px;font-size:1.5rem}
+@media(max-width:900px){.tilt-card{position:relative;right:auto;bottom:auto;margin:0 auto 90px;grid-column:1;transform:rotate(-3deg);width:min(290px,88%)}.hero{display:flex;flex-direction:column;justify-content:center}.hero-c{padding:120px 0 40px}.fl{display:none}.hero h1 .nb{white-space:normal}}
+
+/* stats */
+.stats{margin-top:-62px;position:relative;z-index:5}
+.stats-grid{background:rgba(255,255,255,.55)}
+
+/* light blue-sage sections with huge headings */
+.soft-blue{background:linear-gradient(180deg,rgba(214,230,236,.7),rgba(226,238,232,.5))}
+.big-head{text-align:center;max-width:900px;margin:0 auto 52px}
+.big-head h2{font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.05em;font-weight:400;color:#2d6f8f;margin-top:8px}
+.big-head.light h2{color:#fff}.big-head.light p{color:#cfe6dc;margin-top:14px}
+.head h2,.about h2,.contact h2{font-weight:400;letter-spacing:-.045em}
+.head h2{color:#1f6c57}
+
+/* mesh panels */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mesh-panel{position:relative;min-height:470px;border-radius:44px 44px 44px 44px/38px;overflow:hidden;display:grid;color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:0 24px 60px rgba(10,46,36,.22)}
+.dark-mesh{background:radial-gradient(500px 400px at 20% 20%,#2a8a9e,transparent 60%),radial-gradient(500px 420px at 90% 90%,#2f6f9a,transparent 60%),linear-gradient(160deg,#0f4c3a,#0a2e24)}
+.blur-mesh{background:radial-gradient(420px 360px at 15% 15%,#9cc9ee,transparent 62%),radial-gradient(460px 400px at 90% 30%,#b9a7e8,transparent 62%),radial-gradient(480px 420px at 40% 100%,#7fd4bf,transparent 62%),#bcd3ea}
+.mp-in{position:relative;z-index:2;padding:40px 38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px}
+.mp-in.center{align-items:center;text-align:center;justify-content:center}
+.mp-in small{font-size:.8rem;opacity:.85}
+.mp-in h3{color:#fff;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.05}
+.mp-in p{color:#e4f1ec;font-size:.95rem;max-width:420px}
+.ticks.light li{color:#fff}.ticks.light{margin:0}
+.tiles{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:12px 0 6px}
+.tile{display:grid;justify-items:center;gap:8px;width:108px;font-size:.78rem;line-height:1.25}
+.tile b{font-weight:500;color:#fff}
+.tile .squircle{width:84px;height:84px;border-radius:28px;font-size:2.2rem;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.4))}
+.mp-note{font-size:.8rem!important;opacity:.9}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.mesh-panel{min-height:420px}}
+
+/* courses botanical */
+.botan{position:relative;overflow:hidden;margin:12px;border-radius:36px;background:radial-gradient(800px 500px at 80% 0,rgba(86,190,170,.4),transparent 60%),linear-gradient(170deg,#12503f,#06201a);color:#fff}
+.glass-panel{background:rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.3);border-radius:36px;padding:26px 30px 34px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-width:1000px;margin:0 auto}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tab{background:none;border:0;color:#e4f1ec;padding:9px 20px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.tab.on{background:rgba(255,255,255,.28);color:#fff}
+.panel-body{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;animation:fadeup .5s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.pb-text h3{color:#fff;font-size:1.7rem;margin:10px 0}
+.pb-text p{color:#d7e9e0;font-size:.95rem}
+.pb-actions{display:grid;gap:12px;min-width:200px}
+.pb-actions .pill{justify-content:center}
+@media(max-width:900px){.panel-body{grid-template-columns:1fr;justify-items:center;text-align:center}.pb-text .badge{align-self:center}.tags{justify-content:center}.squircle.big{width:120px;height:120px;font-size:3.2rem}.pb-actions{width:100%}}
+.dark.pattern{background:transparent}
+.blur-mesh .mp-in h3,.blur-mesh .tile b{color:#17384f}
+.blur-mesh .mp-note{color:#2a4a5e;opacity:1}
+.blur-mesh .pill{color:#17384f;background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
