@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Stats from "@/components/Stats";
 import Reveal from "@/components/Reveal";
 import Botanical from "@/components/Botanical";
+import Bento from "@/components/Bento";
 import Icon from "@/components/Icon";
 import { FaWhatsapp, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { Download, MapPin, Clock, Phone, Sparkles, ArrowRight } from "lucide-react";
@@ -104,16 +105,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="sec">
-          <div className="wrap">
-            <Head eyebrow="Our process" title="How we work" />
-            <ol className="steps">
-              {steps.map(([t, d], i) => (
-                <Reveal key={t} delay={i * 90}><li><span className="num">{i + 1}</span><h3>{t}</h3><p>{d}</p></li></Reveal>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <Bento />
 
         <section id="courses" className="sec botan">
           <Botanical seed={23} />
