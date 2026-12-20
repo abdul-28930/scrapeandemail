@@ -36,9 +36,16 @@ export default function Page() {
               </ul>
             </div>
             <div className="hero-art" aria-hidden>
-              <div className="arch"><div className="arch-in"><span>✦</span><b>Madina</b><small>Health &amp; Wellness</small></div></div>
-              <div className="float f1">4.8★<small>Google rating</small></div>
-              <div className="float f2">5000+<small>Happy clients</small></div>
+              <div className="orb o1" /><div className="orb o2" />
+              <div className="glass consult">
+                <div className="c-top"><span className="avatar">SA</span><div><b>Online Consultation</b><small>with Syed Abdul Ahad</small></div><span className="live">● Live</span></div>
+                <div className="slots"><span>10:00</span><span className="on">11:30</span><span>02:00</span><span>04:30</span></div>
+                <div className="c-row"><span>🥗 Diet</span><span>🤲 Acupressure</span><span>🏺 Hijama</span></div>
+                <div className="c-btn">Book your slot →</div>
+              </div>
+              <div className="glass float f1">4.8★<small>Google rating</small></div>
+              <div className="glass float f2">5000+<small>Happy clients</small></div>
+              <div className="glass float f3">🌿 100% natural<small>Root-cause care</small></div>
             </div>
           </div>
         </section>
