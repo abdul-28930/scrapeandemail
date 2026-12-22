@@ -761,3 +761,26 @@ html[lang=ur] .addr{text-align:right}
 .form input,.form select,.form textarea{width:100%;min-width:0;max-width:100%}
 html{overflow-x:clip}
 html[lang=ur] h1{line-height:1.45}html[lang=ta] h1{line-height:1.25}
+
+/* ===== UI audit fixes ===== */
+/* services: on-palette colours, calmer botanicals so text stays readable */
+.soft-blue{background:linear-gradient(180deg,rgba(228,240,232,.8),rgba(246,239,217,.55))}
+#services .big-head h2{color:var(--em-d)}
+.blur-mesh{background:radial-gradient(420px 360px at 15% 15%,#bfe6d6,transparent 62%),radial-gradient(460px 400px at 90% 30%,#f3e2ae,transparent 62%),radial-gradient(480px 420px at 40% 100%,#9fd8c3,transparent 62%),#d4e9df}
+.blur-mesh .mp-in h3,.blur-mesh .tile b{color:var(--em-d)}
+.blur-mesh .mp-note{color:#2f4a40}
+.blur-mesh .pill{color:var(--em-d)}
+.dark-mesh .botanical{opacity:.28}
+.dark-mesh .mp-in{background:linear-gradient(0deg,rgba(6,32,25,.55),transparent)}
+/* hero card: legible on desktop */
+.tilt-card{background:rgba(8,40,31,.55);border-color:rgba(255,255,255,.4);bottom:9%}
+/* conditions: no empty cells */
+.cb-cta{grid-column:span 3}
+.cta-tile{flex-direction:column;align-items:flex-start;justify-content:space-between}
+.cta-tile b{font-size:1.25rem}
+@media(max-width:1000px){.cb-cta{grid-column:1/-1}.cta-tile{flex-direction:row;align-items:center}}
+@media(max-width:760px){.cta-tile{flex-direction:column;align-items:flex-start}}
+/* credentials: 1 tall + 3 stacked */
+@media(min-width:901px){.cr-reg{grid-column:1/6;grid-row:1/4}.cr-d{grid-column:6/13}.cr-d1{grid-row:1}.cr-d2{grid-row:2}.cr-d3{grid-row:3}}
+/* floating buttons: smaller on phones so they cover less */
+@media(max-width:900px){.fab,.callfab{width:50px;height:50px}.fab svg{width:26px;height:26px}.foot{padding-bottom:90px}.hero .tilt-card{background:rgba(255,255,255,.16)}}

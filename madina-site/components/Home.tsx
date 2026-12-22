@@ -52,7 +52,6 @@ export default function Home({ lang }: { lang: Lang }) {
             <i className="squircle sm" aria-hidden><Icon name="chat" /></i>
             <b className="pill tiny">{t.hero.chatBtn} <ArrowRight size={12} aria-hidden className="flip" /></b>
           </a>
-          <i className="squircle fl a" aria-hidden><Icon name="salad" /></i><i className="squircle fl b" aria-hidden><Icon name="hands" /></i><i className="squircle fl c" aria-hidden><Icon name="cupping" /></i>
         </section>
 
         <Stats labels={t.stats} ariaLabel={t.hero.l1} />
