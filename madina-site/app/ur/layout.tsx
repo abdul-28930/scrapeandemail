@@ -1,3 +1,5 @@
+import "@fontsource/noto-naskh-arabic/400.css";
+import "@fontsource/noto-naskh-arabic/600.css";
 import RootShell, { buildMetadata, viewport as vp } from "@/components/RootShell";
 
 export const metadata = buildMetadata("ur");

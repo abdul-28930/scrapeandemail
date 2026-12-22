@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 import { site } from "@/lib/site";
-import { serif, sans, tamil, urdu } from "@/lib/fonts";
+import { serif, sans } from "@/lib/fonts";
 import { dirOf, getDict, langPath, type Lang } from "@/lib/i18n";
 
 export const viewport: Viewport = { themeColor: "#0F4C3A", width: "device-width", initialScale: 1 };
@@ -25,7 +25,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
     address: { "@type": "PostalAddress", streetAddress: "No.21, Muhammed Hussain Khan Lane, Dr. Besant Road, Royapettah", addressLocality: "Chennai", postalCode: "600014", addressCountry: "IN" },
     aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5" },
   };
-  const fonts = [serif.variable, sans.variable, lang === "ta" ? tamil.variable : "", lang === "ur" ? urdu.variable : ""].join(" ");
+  const fonts = `${serif.variable} ${sans.variable}`;
   return (
     <html lang={lang} dir={dirOf(lang)} className={fonts} suppressHydrationWarning>
       <head>
