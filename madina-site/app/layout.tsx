@@ -25,7 +25,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5" },
   };
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

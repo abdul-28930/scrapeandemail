@@ -17,8 +17,8 @@ export default function Fx() {
         el.style.setProperty("--mx", `${x}px`);
         el.style.setProperty("--my", `${y}px`);
         if (el.matches(".card,.tile")) {
-          el.style.setProperty("--rx", `${((y / r.height) - 0.5) * -7}deg`);
-          el.style.setProperty("--ry", `${((x / r.width) - 0.5) * 7}deg`);
+          el.style.setProperty("--rx", `${((y / r.height) - 0.5) * -5}deg`);
+          el.style.setProperty("--ry", `${((x / r.width) - 0.5) * 5}deg`);
         }
       });
     };

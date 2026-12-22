@@ -8,7 +8,7 @@ const links = [["Conditions", "#conditions"], ["Services", "#services"], ["Cours
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
-  useEffect(() => { const f = () => setSolid(window.scrollY > 420); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  useEffect(() => { let cur = false; const f = () => { const v = window.scrollY > 420; if (v !== cur) { cur = v; setSolid(v); } }; f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   return (
     <header className={solid ? "hdr solid" : "hdr"}>
       <div className="wrap hdr-in">
