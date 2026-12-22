@@ -27,17 +27,17 @@ function Counter({ value, decimals = 0, suffix }: { value: number; decimals?: nu
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [value, decimals, suffix]);
-  return <span ref={ref}>{fmt(value, decimals, suffix)}</span>;
+  return <span ref={ref} dir="ltr">{fmt(value, decimals, suffix)}</span>;
 }
 
-export default function Stats() {
+export default function Stats({ labels, ariaLabel }: { labels: string[]; ariaLabel: string }) {
   return (
-    <section className="stats" aria-label="Clinic highlights">
+    <section className="stats" aria-label={ariaLabel}>
       <div className="wrap stats-grid">
-        {stats.map((s) => (
-          <div key={s.label} className="stat">
+        {stats.map((s, i) => (
+          <div key={i} className="stat">
             <b><Counter value={s.value} decimals={s.decimals} suffix={s.suffix} /></b>
-            <span>{s.label}</span>
+            <span>{labels[i]}</span>
           </div>
         ))}
       </div>
